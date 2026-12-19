@@ -1,15 +1,19 @@
 package mods.betterfoliage.utils;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 public class ClassUtils {
 
-    public static boolean isClassLoaded(@Nonnull String targetClass) {
+    public static @Nullable Class<?> getClass(@Nonnull String targetClass) {
         try {
-            Class.forName(targetClass);
-            return true;
+            return Class.forName(targetClass);
         } catch (Throwable ignored) {
-            return false;
+            return null;
         }
+    }
+
+    public static boolean isClassLoaded(@Nonnull String targetClass) {
+        return getClass(targetClass) != null;
     }
 }
