@@ -10,6 +10,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -99,13 +100,24 @@ public class ReedsRenderer extends BlockRenderer {
             IIcon secondSprite = reeds.getSpriteForCoord(x, yOffset, z, 6);
 
             reedsRenderer.betterfoliage$setSecondSprite(secondSprite);
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, scale);
+            renderReeds(renderer, sprite, xOffset, yOffset, zOffset, scale);
             reedsRenderer.betterfoliage$setSecondSprite(null);
         } else {
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, scale);
+            renderReeds(renderer, sprite, xOffset, yOffset, zOffset, scale);
         }
         reedsRenderer.betterfoliage$resetVerticalScale();
 
         return true;
+    }
+
+    private static void renderReeds(RenderBlocks renderer, IIcon sprite, double xOffset, int yOffset, double zOffset,
+        float scale) {
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind();
+            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, scale);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 }

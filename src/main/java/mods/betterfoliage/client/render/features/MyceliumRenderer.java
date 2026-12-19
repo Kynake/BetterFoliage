@@ -9,6 +9,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.resource.SpriteSet;
@@ -89,14 +90,25 @@ public class MyceliumRenderer extends BlockRenderer {
             IIcon secondSprite = myceliumGrass.getSpriteForCoord(x, yAbove, z, 6);
 
             myceliumRenderer.betterfoliage$setSecondSprite(secondSprite);
-            renderer.drawCrossedSquares(sprite, xOffset, myceliumHeight, zOffset, Configs.ShortGrass.size);
+            renderShortMycelium(renderer, sprite, xOffset, myceliumHeight, zOffset);
             myceliumRenderer.betterfoliage$setSecondSprite(null);
         } else {
-            renderer.drawCrossedSquares(sprite, xOffset, myceliumHeight, zOffset, Configs.ShortGrass.size);
+            renderShortMycelium(renderer, sprite, xOffset, myceliumHeight, zOffset);
         }
 
         myceliumRenderer.betterfoliage$resetVerticalScale();
 
         return true;
+    }
+
+    private static void renderShortMycelium(RenderBlocks renderer, IIcon sprite, double xOffset, float myceliumHeight,
+        double zOffset) {
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind();
+            renderer.drawCrossedSquares(sprite, xOffset, myceliumHeight, zOffset, Configs.ShortGrass.size);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 }

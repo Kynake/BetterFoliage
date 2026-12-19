@@ -9,6 +9,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.registries.GrassRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
@@ -159,15 +160,26 @@ public class GrassRenderer extends BlockRenderer {
             IIcon secondSprite = provider.getSpriteForCoord(x, y, z, 6);
 
             shortGrassRenderer.betterfoliage$setSecondSprite(secondSprite);
-            renderer.drawCrossedSquares(sprite, xOffset, shortGrassHeight, zOffset, Configs.ShortGrass.size);
+            renderShortGrass(renderer, sprite, xOffset, shortGrassHeight, zOffset);
             shortGrassRenderer.betterfoliage$setSecondSprite(null);
         } else {
-            renderer.drawCrossedSquares(sprite, xOffset, shortGrassHeight, zOffset, Configs.ShortGrass.size);
+            renderShortGrass(renderer, sprite, xOffset, shortGrassHeight, zOffset);
         }
 
         shortGrassRenderer.betterfoliage$resetVerticalScale();
 
         return true;
+    }
+
+    private static void renderShortGrass(RenderBlocks renderer, IIcon sprite, double xOffset, double shortGrassHeight,
+        double zOffset) {
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind();
+            renderer.drawCrossedSquares(sprite, xOffset, shortGrassHeight, zOffset, Configs.ShortGrass.size);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 
     private static boolean renderBaseBlockWithOverrides(IBlockAccess world, int x, int y, int z, Block block,
