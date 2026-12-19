@@ -26,6 +26,7 @@ public enum Mod implements ITargetMod {
     LOTR("lotr", "The Lord of the Rings Mod: Legacy", "lotr.common.coremod.LOTRLoadingPlugin", "lotr.common.LOTRMod"),
     NATURA("Natura", "Natura", null, "mods.natura.Natura"),
     NOTFINE("notfine", "NotFine", "jss.notfine.mixinplugin", "jss.notfine.NotFine"),
+    SWANSONG("swansong", "SwanSong", "com.ventooth.swansong.asm.CoreLoadingPlugin", "com.ventooth.swansong.SwanSong"),
     TFC("terrafirmacraft", "TerraFirmaCraft", "com.bioxx.tfc.TFCASMLoadingPlugin", "com.bioxx.tfc.TerraFirmaCraft"),
     TCON("TConstruct", "Tinker's Construct", null, "tconstruct.TConstruct"),
     // spotless:on
