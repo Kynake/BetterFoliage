@@ -14,6 +14,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.commands.InfoCommand;
+import mods.betterfoliage.client.integration.shaderwind.AngelicaShaderWind;
+import mods.betterfoliage.client.integration.shaderwind.SwanSongShaderWind;
 import mods.betterfoliage.client.registries.GrassRegistry;
 import mods.betterfoliage.client.registries.LeafRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
@@ -64,6 +66,7 @@ public class ClientRegistry {
 
         initBlockRenderers();
         initParticleRenderers();
+        initShaderWindProviders();
 
         openConfigMenu = new KeyBinding("key.betterfoliage.gui", F8_KEYCODE, Tags.MOD_NAME);
         cpw.mods.fml.client.registry.ClientRegistry.registerKeyBinding(openConfigMenu);
@@ -94,6 +97,11 @@ public class ClientRegistry {
     private static void initParticleRenderers() {
         LeafParticleRenderer.initSprites();
         SoulParticleRenderer.initSprites();
+    }
+
+    private static void initShaderWindProviders() {
+        AngelicaShaderWind.init();
+        SwanSongShaderWind.init();
     }
 
     public static BlockRenderer getEligibleBlockRenderer(IBlockAccess world, int x, int y, int z) {
