@@ -14,6 +14,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.Mod;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
 import mods.betterfoliage.config.blockfilters.BlockFilterSet;
 
@@ -545,6 +546,7 @@ public final class Configs {
 
     public static class ModCompat {
 
+        public static boolean shaderWind;
         public static boolean bopUseRoundLeaves;
         private static boolean requiresReload = false;
 
@@ -552,6 +554,9 @@ public final class Configs {
             final ConfigCategoryBuilder modCompat = new ConfigCategoryBuilder("modCompat", config);
 
             requiresReload = false;
+
+            shaderWind = modCompat.addProp("shaderWind", true);
+            modCompat.recentProp.setShowInGui(ShaderWindProvider.isAnyShaderModLoaded());
 
             final boolean bopPreviousFancyLeaves = bopUseRoundLeaves;
             bopUseRoundLeaves = modCompat.addProp("bopUseRoundLeaves", true);
