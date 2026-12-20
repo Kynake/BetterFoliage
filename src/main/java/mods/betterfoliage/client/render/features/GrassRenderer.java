@@ -25,11 +25,6 @@ import mods.betterfoliage.utils.MathUtils;
 
 public class GrassRenderer extends BlockRenderer {
 
-    // TODO: Reminder SPECIAL CASES to handle:
-    // Grass shader wind
-    // TFC
-    // Primal (Frodo's mod) <--- New Compat
-
     public static final float SNOW_HEIGHT_OFFSET = 0.0625f;
 
     private static GrassRenderer instance;
