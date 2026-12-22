@@ -21,11 +21,8 @@ public abstract class MixinLogRenderer {
     @WrapMethod(method = "determineLogAxis", remap = false, require = 1)
     private static ForgeDirection betterfoliage$ic2OverrideLogAxis(IBlockAccess world, int x, int y, int z,
         Operation<ForgeDirection> original) {
-        if (IC2Integration.rubberWoodFilter.matches(world, x, y, z)) {
-            return ForgeDirection.UP;
-        }
-
-        return original.call(world, x, y, z);
+        return IC2Integration.rubberWoodFilter.matches(world, x, y, z) ? ForgeDirection.UP
+            : original.call(world, x, y, z);
     }
 
     @WrapMethod(method = "getConnectorSprite", remap = false, require = 1)
