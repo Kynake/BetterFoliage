@@ -1,8 +1,8 @@
 package mods.betterfoliage.client.integration;
 
-import ic2.core.block.BlockRubWood;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
+import mods.betterfoliage.config.blockfilters.BlockFilterEmpty;
 
 public class IC2Integration {
 
@@ -10,11 +10,9 @@ public class IC2Integration {
 
     static {
         BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.IC2.modName);
-        if (Mod.IC2.isLoaded()) {
-            rubberWoodFilter = BlockFilter.createClassOnlyFilter(BlockRubWood.class);
-        } else {
+        rubberWoodFilter = BlockFilter.createClassOnlyFilter("ic2.core.block.BlockRubWood");
+        if (rubberWoodFilter instanceof BlockFilterEmpty) {
             BetterFoliageMod.log.error("Tried to access IC2Integration class without {} present!", Mod.IC2.modName);
-            rubberWoodFilter = null;
         }
     }
 }
