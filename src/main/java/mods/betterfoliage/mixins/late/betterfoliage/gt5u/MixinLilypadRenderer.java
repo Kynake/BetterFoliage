@@ -14,7 +14,7 @@ import mods.betterfoliage.client.render.features.LilypadRenderer;
 public abstract class MixinLilypadRenderer {
 
     @ModifyVariable(
-        method = "renderWorldBlock",
+        method = "renderFlower",
         name = "flowerColor",
         at = @At(value = "STORE"),
         remap = false,

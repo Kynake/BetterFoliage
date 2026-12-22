@@ -47,6 +47,8 @@ public class LilypadRenderer extends BlockRenderer {
         return Configs.Lilypad.enabled && Configs.Blocks.lilypad.matches(world, x, y, z);
     }
 
+    // TODO: Add GT6 Lotus support
+    // TODO: Improve rendering with shader waves (for base block and roots)
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
         RenderBlocks renderer) {
@@ -55,39 +57,47 @@ public class LilypadRenderer extends BlockRenderer {
 
         if (!renderResult) return false;
 
-        // Render Roots
-        final float hOffset = Configs.Lilypad.hOffset;
+        Tessellator tess = Tessellator.instance;
+        renderRoots(world, x, y, z, renderer, tess);
+        renderFlower(world, x, y, z, renderer, tess);
 
+        return true;
+    }
+
+    private void renderRoots(IBlockAccess world, int x, int y, int z, RenderBlocks renderer, Tessellator tess) {
         int coordHash = MathUtils.hashCoords(x, y - 1, z, 375);
-        double xOffset = (double) x + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -hOffset, hOffset);
-        double zOffset = (double) z + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -hOffset, hOffset);
+
+        double xOffset = (double) x
+            + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+        double zOffset = (double) z
+            + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
 
         IIcon sprite = roots.getSpriteForCoord(x, y - 1, z);
 
-        Tessellator tessellator = Tessellator.instance;
-        tessellator.setColorOpaque(0xFF, 0xFF, 0xFF);
+        tess.setColorOpaque(0xFF, 0xFF, 0xFF);
 
-        tessellator.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, y - 1, z));
+        tess.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, y - 1, z));
         renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT - 1, zOffset, 1.0f);
+    }
 
-        // Render Flower
-        coordHash = MathUtils.hashCoords(x, y, z, 375);
+    private void renderFlower(IBlockAccess world, int x, int y, int z, RenderBlocks renderer, Tessellator tess) {
+        int coordHash = MathUtils.hashCoords(x, y, z, 375);
 
         if (MathUtils.hashInverseLerp(coordHash) > Configs.Lilypad.flowerChance) {
-            return true;
+            return;
         }
 
-        xOffset = x + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -hOffset, hOffset);
-        zOffset = z + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -hOffset, hOffset);
+        double xOffset = x
+            + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+        double zOffset = z
+            + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
 
         final int flowerColor = RenderUtils.DEFAULT_COLOR_MULTIPLIER;
-        tessellator.setColorOpaque_I(flowerColor);
+        tess.setColorOpaque_I(flowerColor);
 
-        sprite = flowers.getSpriteForCoord(x, y, z);
+        IIcon sprite = flowers.getSpriteForCoord(x, y, z);
 
-        tessellator.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
+        tess.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
         renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
-
-        return true;
     }
 }
