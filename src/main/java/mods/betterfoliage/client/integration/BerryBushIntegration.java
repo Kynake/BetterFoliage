@@ -9,6 +9,7 @@ import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
 import mods.natura.blocks.crops.BerryBush;
 import mods.natura.blocks.crops.NetherBerryBush;
+import project.studio.manametalmod.blocks.BlockBerryBush;
 import tconstruct.world.blocks.OreberryBush;
 
 public class BerryBushIntegration {
@@ -29,6 +30,11 @@ public class BerryBushIntegration {
         if (Mod.TCON.isLoaded()) {
             BetterFoliageMod.log.info("Initializing berry bush integration for {}", Mod.TCON.modName);
             filterClasses.add(OreberryBush.class);
+        }
+
+        if (Mod.MANAMETAL.isLoaded()) {
+            BetterFoliageMod.log.info("Initializing berry bush integration for {}", Mod.MANAMETAL.modName);
+            filterClasses.add(BlockBerryBush.class);
         }
 
         if (filterClasses.isEmpty()) {

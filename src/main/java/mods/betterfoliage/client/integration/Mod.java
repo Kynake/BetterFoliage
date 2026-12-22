@@ -24,6 +24,7 @@ public enum Mod implements ITargetMod {
     IC2("IC2", "IndustrialCraft 2", null, "ic2.core.IC2"),
 
     LOTR("lotr", "The Lord of the Rings Mod: Legacy", "lotr.common.coremod.LOTRLoadingPlugin", "lotr.common.LOTRMod"),
+    MANAMETAL("manametalmod", "ManaMetalModRPG", "project.studio.manametalmod.asm.M3ASM", "project.studio.manametalmod.ManaMetalMod"),
     NATURA("Natura", "Natura", null, "mods.natura.Natura"),
     NOTFINE("notfine", "NotFine", "jss.notfine.mixinplugin", "jss.notfine.NotFine"),
     SWANSONG("swansong", "SwanSong", "com.ventooth.swansong.asm.CoreLoadingPlugin", "com.ventooth.swansong.SwanSong"),

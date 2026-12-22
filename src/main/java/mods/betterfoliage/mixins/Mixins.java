@@ -34,7 +34,7 @@ public enum Mixins implements IMixins {
     // Multi-mod mixin, at least one of them must be present
     BERRY_BUSH(new MixinBuilder()
         .addClientMixins("betterfoliage.berrybush.MixinLeafRenderer")
-        .setApplyIf(() -> Mod.NATURA.isLoaded() || Mod.TCON.isLoaded())
+        .setApplyIf(() -> Mod.NATURA.isLoaded() || Mod.TCON.isLoaded() || Mod.MANAMETAL.isLoaded())
         .setPhase(Phase.LATE)),
 
     // Mod Mixins
@@ -77,6 +77,12 @@ public enum Mixins implements IMixins {
     IC2(new MixinBuilder()
         .addClientMixins("betterfoliage.ic2.MixinLogRenderer")
         .addRequiredMod(Mod.IC2)
+        .setPhase(Phase.LATE)),
+    MANAMETAL(new MixinBuilder()
+        .addClientMixins(
+            "betterfoliage.manametal.MixinLilypadRenderer",
+            "betterfoliage.manametal.MixinLogRenderer")
+        .addRequiredMod(Mod.MANAMETAL)
         .setPhase(Phase.LATE)),
     TFC(new MixinBuilder()
         .addClientMixins(
