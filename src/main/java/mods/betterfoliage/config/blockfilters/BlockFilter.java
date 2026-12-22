@@ -13,6 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 import cpw.mods.fml.common.Loader;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.client.resource.ResourceUtils;
+import mods.betterfoliage.utils.ClassUtils;
 
 public abstract class BlockFilter {
 
@@ -65,11 +66,29 @@ public abstract class BlockFilter {
         return new BlockFilterSet(rules, previous);
     }
 
-    public static BlockFilter createClassOnlyFilter(Class<?>... filterClasses) {
-        if (filterClasses.length > 1) {
-            return new BlockFilterClassOnly(filterClasses);
+    public static BlockFilter createClassOnlyFilter(String... classPaths) {
+        List<Class<?>> classes = new ArrayList<>(classPaths.length);
+
+        for (String path : classPaths) {
+            Class<?> classPath = ClassUtils.getClass(path);
+            if (classPath != null) {
+                classes.add(classPath);
+            }
         }
-        return new BlockFilterSingleClass(filterClasses[0]);
+
+        return createClassOnlyFilter(classes.toArray(new Class<?>[0]));
+    }
+
+    public static BlockFilter createClassOnlyFilter(Class<?>... filterClasses) {
+        if (filterClasses == null || filterClasses.length == 0) {
+            return BlockFilterEmpty.getInstance();
+        }
+
+        if (filterClasses.length == 1) {
+            return new BlockFilterSingleClass(filterClasses[0]);
+        }
+
+        return new BlockFilterClassOnly(filterClasses);
     }
 
     public boolean matches(final IBlockAccess world, final int x, final int y, final int z) {
