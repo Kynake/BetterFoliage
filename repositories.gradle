@@ -3,4 +3,11 @@
 repositories {
     // JitPack
     maven { url 'https://www.jitpack.io' }
+
+    // Ventooth's Maven
+    maven {
+        name = "venmaven"
+        url = uri("https://mvn.ventooth.com/releases/")
+    }
+
 }
