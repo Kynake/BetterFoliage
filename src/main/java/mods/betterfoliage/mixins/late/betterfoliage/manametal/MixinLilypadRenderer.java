@@ -1,5 +1,6 @@
 package mods.betterfoliage.mixins.late.betterfoliage.manametal;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.IBlockAccess;
@@ -25,8 +26,9 @@ public class MixinLilypadRenderer {
         require = 1)
     private boolean betterfoliage$manametalOverrideRoots(LilypadRenderer instance, IBlockAccess world, int x, int y,
         int z, RenderBlocks renderer, Tessellator tess) {
-        return !ManaMetalIntegration.isManaMetalLilypad(world, x, y, z)
-            || ManaMetalIntegration.isManaMetalLilypadMetadataCorrect(world, x, y, z);
+        Block lilypad = world.getBlock(x, y, z);
+        return !ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)
+            || ManaMetalIntegration.lilypad.matches(lilypad, world, x, y, z);
     }
 
     @WrapWithCondition(
@@ -38,6 +40,6 @@ public class MixinLilypadRenderer {
         require = 1)
     private boolean betterfoliage$manametalOverrideFlower(LilypadRenderer instance, IBlockAccess world, int x, int y,
         int z, RenderBlocks renderer, Tessellator tess) {
-        return !ManaMetalIntegration.isManaMetalLilypad(world, x, y, z);
+        return !ManaMetalIntegration.lilypad.matchesNoMeta(world.getBlock(x, y, z));
     }
 }

@@ -21,14 +21,14 @@ public class MixinLogRenderer {
     @WrapMethod(method = "determineLogAxis", remap = false, require = 1)
     private static ForgeDirection betterfoliage$manametalOverrideLogAxis(IBlockAccess world, int x, int y, int z,
         Operation<ForgeDirection> original) {
-        return ManaMetalIntegration.isManaMetalTappedMapleLog(world, x, y, z) ? ForgeDirection.UP
+        return ManaMetalIntegration.tappedMaple.matches(world, x, y, z) ? ForgeDirection.UP
             : original.call(world, x, y, z);
     }
 
     @WrapMethod(method = "getConnectorSprite", remap = false, require = 1)
     private static IIcon betterfoliage$ic2OverrideConnectorSprite(RenderBlocks renderer, IBlockAccess world,
         Block block, int x, int y, int z, ForgeDirection side, Operation<IIcon> original) {
-        return ManaMetalIntegration.isManaMetalTappedMapleLog(world, x, y, z)
+        return ManaMetalIntegration.tappedMaple.matches(world, x, y, z)
             ? renderer.getBlockIconFromSide(block, side.ordinal())
             : original.call(renderer, world, block, x, y, z, side);
     }
