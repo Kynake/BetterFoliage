@@ -15,6 +15,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.BerryBushIntegration;
 import mods.betterfoliage.client.registries.LeafInfo;
 import mods.betterfoliage.client.registries.LeafRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
@@ -108,7 +109,6 @@ public class LeafRenderer extends BlockRenderer {
     @Override
     public boolean isEligible(IBlockAccess world, int x, int y, int z) {
         final Block block = world.getBlock(x, y, z);
-
         return Configs.ExtraLeaves.enabled && Configs.Blocks.extraLeaves.matches(block, world, x, y, z)
             && (!Configs.ExtraLeaves.surfaceOnly || isExposed(world, block, x, y, z));
     }
@@ -136,29 +136,30 @@ public class LeafRenderer extends BlockRenderer {
 
         // Original renderer scaled the vertical axis so that the diagonal pixels look square instead of rectangular.
         final float verticalScale = Configs.ExtraLeaves.size * MathUtils.ROOT2;
+        final float scaleMult = BerryBushIntegration.getScaleMultiplier(block);
 
         final int coordHash = MathUtils.hashCoords(x, y, z, SALT);
 
         final float vOffset = Configs.ExtraLeaves.vOffset;
         final float vDelta = MathUtils.hashToRange(coordHash, -vOffset, vOffset) + (1f - verticalScale) / 2f;
-        final double yOffset = y + vDelta;
+        final double yOffset = y + (vDelta * scaleMult);
 
-        final float hOffset = Configs.ExtraLeaves.hOffset;
+        final float hOffset = Configs.ExtraLeaves.hOffset * scaleMult;
         final double xOffset = (double) x + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -hOffset, hOffset);
         final double zOffset = (double) z + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -hOffset, hOffset);
 
         ICrossedSquaresRenderer leafRenderer = (ICrossedSquaresRenderer) renderer;
 
         IIcon sprite = leaf.getSpriteForCoord(x, y, z, UP.ordinal());
-        float horizontalScale = Configs.ExtraLeaves.size * HORIZONTAL_SCALE_FACTOR;
+        final float horizontalScale = Configs.ExtraLeaves.size * HORIZONTAL_SCALE_FACTOR * scaleMult;
 
-        leafRenderer.betterfoliage$setVerticalScale(verticalScale);
+        leafRenderer.betterfoliage$setVerticalScale(verticalScale * scaleMult);
         leafRenderer.betterfoliage$setAORender(block, x, y, z, true);
         renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
 
         if (Configs.ExtraLeaves.dense) {
             final double rotX = x + 0.5;
-            final double rotY = y + 0.5;
+            final double rotY = y + BerryBushIntegration.getVerticalCenter(block);
             final double rotZ = z + 0.5;
 
             sprite = leaf.getSpriteForCoord(x, y, z, SOUTH.ordinal());
@@ -200,7 +201,6 @@ public class LeafRenderer extends BlockRenderer {
 
     private static boolean exposesLeafRendering(Block leaf, IBlockAccess world, int x, int y, int z) {
         final Block blocker = world.getBlock(x, y, z);
-
         if (blocker == leaf) {
             return false;
         }

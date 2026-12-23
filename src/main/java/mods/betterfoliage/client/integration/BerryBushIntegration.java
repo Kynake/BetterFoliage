@@ -7,10 +7,6 @@ import net.minecraft.block.Block;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
-import mods.natura.blocks.crops.BerryBush;
-import mods.natura.blocks.crops.NetherBerryBush;
-import project.studio.manametalmod.blocks.BlockBerryBush;
-import tconstruct.world.blocks.OreberryBush;
 
 public class BerryBushIntegration {
 
@@ -19,50 +15,42 @@ public class BerryBushIntegration {
     static {
         BetterFoliageMod.log.info("Attempting mod integration for Berry Bushes");
 
-        List<Class<?>> filterClasses = new ArrayList<>(3);
+        List<String> filterClasses = new ArrayList<>(4);
 
         if (Mod.NATURA.isLoaded()) {
             BetterFoliageMod.log.info("Initializing berry bush integration for {}", Mod.NATURA.modName);
-            filterClasses.add(BerryBush.class);
-            filterClasses.add(NetherBerryBush.class);
+            filterClasses.add("mods.natura.blocks.crops.BerryBush");
+            filterClasses.add("mods.natura.blocks.crops.NetherBerryBush");
         }
 
         if (Mod.TCON.isLoaded()) {
             BetterFoliageMod.log.info("Initializing berry bush integration for {}", Mod.TCON.modName);
-            filterClasses.add(OreberryBush.class);
+            filterClasses.add("tconstruct.world.blocks.OreberryBush");
         }
 
         if (Mod.MANAMETAL.isLoaded()) {
             BetterFoliageMod.log.info("Initializing berry bush integration for {}", Mod.MANAMETAL.modName);
-            filterClasses.add(BlockBerryBush.class);
+            filterClasses.add("project.studio.manametalmod.blocks.BlockBerryBush");
         }
 
         if (filterClasses.isEmpty()) {
-            BetterFoliageMod.log.error(
-                "Error adding berry bush integration! Neither {} nor {} are present!",
+            BetterFoliageMod.log.info(
+                "Skipping berry bush integration, No valid mods found: {}, {} or {}",
                 Mod.NATURA.modName,
-                Mod.TCON.modName);
-            berryBush = null;
-        } else {
-            berryBush = BlockFilter.createClassOnlyFilter(filterClasses.toArray(new Class<?>[0]));
+                Mod.TCON.modName,
+                Mod.MANAMETAL.modName);
         }
+
+        berryBush = BlockFilter.createClassOnlyFilter(filterClasses.toArray(new String[0]));
     }
 
-    public static float applyScaleMultiplier(final float baseScale, final Block block) {
-        if (!berryBush.matchesNoMeta(block)) {
-            return baseScale;
-        }
-
+    public static float getScaleMultiplier(final Block block) {
         // No need to getBlockBoundsMinY() because it's always 0 for this style of berry bush
-        return baseScale * (float) block.getBlockBoundsMaxY();
+        return berryBush.matchesNoMeta(block) ? (float) block.getBlockBoundsMaxY() : 1f;
     }
 
-    public static double getVerticalCenter(final double vertCenter, final Block block) {
-        if (!berryBush.matchesNoMeta(block)) {
-            return vertCenter;
-        }
-
+    public static double getVerticalCenter(final Block block) {
         // No need to getBlockBoundsMinY() because it's always 0 for this style of berry bush
-        return block.getBlockBoundsMaxY() / 2.0;
+        return berryBush.matchesNoMeta(block) ? block.getBlockBoundsMaxY() / 2.0 : 0.5;
     }
 }

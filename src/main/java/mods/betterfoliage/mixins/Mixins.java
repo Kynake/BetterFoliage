@@ -31,12 +31,6 @@ public enum Mixins implements IMixins {
         .setApplyIf(FalseTweaksIntegration::isAOFixDisabled)
         .setPhase(Phase.EARLY)),
 
-    // Multi-mod mixin, at least one of them must be present
-    BERRY_BUSH(new MixinBuilder()
-        .addClientMixins("betterfoliage.berrybush.MixinLeafRenderer")
-        .setApplyIf(() -> Mod.NATURA.isLoaded() || Mod.TCON.isLoaded() || Mod.MANAMETAL.isLoaded())
-        .setPhase(Phase.LATE)),
-
     // Mod Mixins
     ANGELICA(new MixinBuilder()
         .addClientMixins(
