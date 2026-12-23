@@ -1,8 +1,9 @@
 package mods.betterfoliage.config.blockfilters;
 
 import net.minecraft.block.Block;
+import net.minecraft.world.IBlockAccess;
 
-public class BlockFilterEmpty extends BlockFilter {
+public final class BlockFilterEmpty extends BlockFilter {
 
     private static final BlockFilterEmpty instance = new BlockFilterEmpty();
 
@@ -10,6 +11,16 @@ public class BlockFilterEmpty extends BlockFilter {
 
     public static BlockFilterEmpty getInstance() {
         return instance;
+    }
+
+    @Override
+    public boolean matches(final IBlockAccess world, final int x, final int y, final int z) {
+        return false;
+    }
+
+    @Override
+    public boolean matches(final Block block, final IBlockAccess world, final int x, final int y, final int z) {
+        return false;
     }
 
     @Override
