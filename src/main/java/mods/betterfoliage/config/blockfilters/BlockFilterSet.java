@@ -8,11 +8,11 @@ import net.minecraft.block.Block;
 
 public class BlockFilterSet extends BlockFilter {
 
+    // TODO consider using fastutils
     private final Map<Long, Boolean> blockCache;
     private final List<BlockFilterRule> rules;
 
     public final boolean requiresResourceReload;
-    private boolean isAlteringCache = false;
 
     protected BlockFilterSet(final List<BlockFilterRule> rules, BlockFilterSet previous) {
         this.rules = rules;
@@ -25,38 +25,23 @@ public class BlockFilterSet extends BlockFilter {
         final int blockID = Block.blockRegistry.getIDForObject(block);
         final Long metaKey = (((long) blockID) << Integer.SIZE) | (metadata & 0xFFFFFFFFL);
 
-        if (isAlteringCache) {
-            synchronized (blockCache) {
-                if (blockCache.containsKey(metaKey)) {
-                    return blockCache.get(metaKey);
-                }
-            }
-        } else {
-            if (blockCache.containsKey(metaKey)) {
-                return blockCache.get(metaKey);
-            }
+        if (blockCache.containsKey(metaKey)) {
+            return blockCache.get(metaKey);
         }
 
         for (BlockFilterRule rule : rules) {
             if (rule.matchesBlock(block, metadata)) {
                 final boolean matches = !rule.isBlockingRule;
-
                 synchronized (blockCache) {
-                    isAlteringCache = true;
                     blockCache.put(metaKey, matches);
-                    isAlteringCache = false;
                 }
-
                 return matches;
             }
         }
 
         synchronized (blockCache) {
-            isAlteringCache = true;
             blockCache.put(metaKey, false);
-            isAlteringCache = false;
         }
-
         return false;
     }
 
