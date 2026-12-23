@@ -57,7 +57,6 @@ public class LeafParticleRenderer extends ParticleRenderer {
     }
 
     protected void setParticleColor(int spriteAverageColor, int blockColor) {
-
         int r = spriteAverageColor >> 16 & 0xFF;
         int g = spriteAverageColor >> 8 & 0xFF;
         int b = spriteAverageColor & 0xFF;

@@ -44,14 +44,6 @@ public enum Mixins implements IMixins {
             "bop.MixinBOPFancyLeaves")
         .addRequiredMod(Mod.BOP)
         .setPhase(Phase.LATE)),
-    GT5U(new MixinBuilder()
-        .addClientMixins(
-            "betterfoliage.gt5u.MixinAlgaeRenderer",
-            "betterfoliage.gt5u.MixinBlockUtils",
-            "betterfoliage.gt5u.MixinLeafParticleRenderer",
-            "betterfoliage.gt5u.MixinLilypadRenderer")
-        .addRequiredMod(Mod.GT5U)
-        .setPhase(Phase.LATE)),
     GT6(new MixinBuilder()
         .addClientMixins(
             "gt6.accessors.MixinBlockTextureCopied",

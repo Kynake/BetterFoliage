@@ -9,6 +9,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.GT5UIntegration;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -82,7 +83,7 @@ public class AlgaeRenderer extends BlockRenderer {
         Tessellator tessellator = Tessellator.instance;
         tessellator.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, yOffset, z));
 
-        final int color = RenderUtils.DEFAULT_COLOR_MULTIPLIER;
+        final int color = GT5UIntegration.applyPollutionTintLeaf(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
         tessellator.setColorOpaque_I(color);
 
         IIcon sprite = algae.getSpriteForCoord(x, yOffset, z);

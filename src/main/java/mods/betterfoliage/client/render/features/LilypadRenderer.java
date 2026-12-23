@@ -9,6 +9,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.GT5UIntegration;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -92,7 +93,7 @@ public class LilypadRenderer extends BlockRenderer {
         double zOffset = z
             + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
 
-        final int flowerColor = RenderUtils.DEFAULT_COLOR_MULTIPLIER;
+        final int flowerColor = GT5UIntegration.applyPollutionTintFlower(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
         tess.setColorOpaque_I(flowerColor);
 
         IIcon sprite = flowers.getSpriteForCoord(x, y, z);
