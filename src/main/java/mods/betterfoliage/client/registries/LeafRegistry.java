@@ -22,6 +22,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.resource.ResourceUtils;
 import mods.betterfoliage.client.resource.generators.TextureGenerator;
@@ -80,6 +81,7 @@ public final class LeafRegistry extends TextureGenerator {
         LeafInfo.clearRegistries();
         leaves.clear();
 
+        // Normal register cases
         for (Object obj : Block.blockRegistry) {
             if (!(obj instanceof Block block)) continue;
             if (!(Configs.Blocks.extraLeaves.matchesNoMeta(block) || Configs.Blocks.fallingLeaves.matchesNoMeta(block)))
@@ -94,6 +96,8 @@ public final class LeafRegistry extends TextureGenerator {
                 return original;
             });
         }
+
+        registerSpecialCases(atlas);
     }
 
     public void registerLeaf(TextureMap atlas, IIcon baseLeafSprite) {
@@ -205,5 +209,9 @@ public final class LeafRegistry extends TextureGenerator {
         }
 
         return false;
+    }
+
+    private void registerSpecialCases(TextureMap atlas) {
+        GT6Integration.registerGT6Leaves(atlas, this);
     }
 }

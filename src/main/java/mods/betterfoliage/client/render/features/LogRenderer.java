@@ -8,6 +8,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import mods.betterfoliage.BetterFoliageMod;
+import mods.betterfoliage.client.integration.TFCIntegration;
+import mods.betterfoliage.client.integration.VerticalLogIntegration;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.render.ShadingInfo;
@@ -56,8 +58,14 @@ public class LogRenderer extends BlockRenderer {
     }
 
     private static ForgeDirection determineLogAxis(IBlockAccess world, int x, int y, int z) {
-        final int meta = world.getBlockMetadata(x, y, z);
+        Block log = world.getBlock(x, y, z);
+        if (VerticalLogIntegration.normalTreeHole.matches(log, world, x, y, z)) return ForgeDirection.UP;
 
+        final int meta = world.getBlockMetadata(x, y, z);
+        ForgeDirection tfcAxis = TFCIntegration.getTFCLogAxis(log, meta);
+        if (tfcAxis != null) return tfcAxis;
+
+        // Normal logs get rotated according to their metadata
         return switch ((meta >> 2) & 3) {
             case 1 -> ForgeDirection.EAST;
             case 2 -> ForgeDirection.SOUTH;
@@ -3261,6 +3269,9 @@ public class LogRenderer extends BlockRenderer {
     // Separate method to serve as easy target for mod compatibility mixins
     private static IIcon getConnectorSprite(RenderBlocks renderer, IBlockAccess world, Block block, int x, int y, int z,
         ForgeDirection side) {
-        return renderer.getBlockIcon(block, world, x, y, z, side.ordinal());
+
+        int dir = side.ordinal();
+        IIcon customSprite = VerticalLogIntegration.getConnectorSideSprite(renderer, block, world, x, y, z, dir);
+        return customSprite == null ? renderer.getBlockIcon(block, world, x, y, z, dir) : customSprite;
     }
 }

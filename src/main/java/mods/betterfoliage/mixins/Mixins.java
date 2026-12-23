@@ -53,22 +53,9 @@ public enum Mixins implements IMixins {
             "gt6.MixinBlockWaterlike",
             "gt6.MixinMultiTileEntityBlock",
             "gt6.MixinMultiTileEntityTreeHole",
-            "gt6.MixinTileEntityBase01Root",
-            "betterfoliage.gt6.MixinGrassRegistry",
-            "betterfoliage.gt6.MixinLeafRegistry",
-            "betterfoliage.gt6.MixinLogRenderer")
+            "gt6.MixinTileEntityBase01Root")
         .addRequiredMod(Mod.GT6)
         .addExcludedMod(Mod.GT5U) // GTNH's GT5U _also_ contains the id "gregtech", so we block the mixins in that case.
-        .setPhase(Phase.LATE)),
-    IC2(new MixinBuilder()
-        .addClientMixins("betterfoliage.ic2.MixinLogRenderer")
-        .addRequiredMod(Mod.IC2)
-        .setPhase(Phase.LATE)),
-    MANAMETAL(new MixinBuilder()
-        .addClientMixins(
-            "betterfoliage.manametal.MixinLilypadRenderer",
-            "betterfoliage.manametal.MixinLogRenderer")
-        .addRequiredMod(Mod.MANAMETAL)
         .setPhase(Phase.LATE)),
     TFC(new MixinBuilder()
         .addClientMixins(

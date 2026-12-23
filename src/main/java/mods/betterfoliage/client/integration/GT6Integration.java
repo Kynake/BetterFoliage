@@ -23,15 +23,20 @@ public class GT6Integration {
     private static final String[] grassTypes = { "BROWN", "DARK", "LIGHT", "MEDIUM", "NORMAL", "YELLOW" };
 
     static {
-        if (Mod.GT6.isLoaded()) {
-            BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.GT6.modName);
+        if (isGT6Loaded()) {
+            BetterFoliageMod.log.info("Initializing vertical logs for {}", Mod.GT6.modName);
             treeHole = new BlockFilterTreeHole();
         } else {
             treeHole = BlockFilterEmpty.getInstance();
         }
     }
 
+    public static boolean isGT6Loaded() {
+        return Mod.GT6.isLoaded() && !Mod.GT5U.isLoaded();
+    }
+
     public static void registerGT6Leaves(TextureMap atlas, LeafRegistry registry) {
+        if (!isGT6Loaded()) return;
         for (final String leafType : leafTypes) {
             String[] renderTypes = { "", "OPAQUE_" };
             for (final String renderType : renderTypes) {
@@ -46,6 +51,7 @@ public class GT6Integration {
     }
 
     public static void registerGT6Grass(TextureMap atlas, GrassRegistry registry) {
+        if (!isGT6Loaded()) return;
         for (final String type : grassTypes) {
             String location = Mod.GT6.modID + ":iconsets/GRASSBLOCK_TOP_" + type;
             IIcon original = atlas.getTextureExtry(location);

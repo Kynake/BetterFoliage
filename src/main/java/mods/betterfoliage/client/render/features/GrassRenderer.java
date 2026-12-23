@@ -9,6 +9,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
+import mods.betterfoliage.client.integration.TFCIntegration;
 import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.registries.GrassRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
@@ -56,8 +57,12 @@ public class GrassRenderer extends BlockRenderer {
         return instance;
     }
 
-    /// Mixin target for blocking certain blocks from counting as grass as it's base block.
     public static boolean isEligibleAsGrassBase(IBlockAccess world, int x, int y, int z) {
+        if (TFCIntegration.grass.matches(world, x, y, z)) {
+            // TFC handles connected grass on its own
+            return false;
+        }
+
         return Configs.Blocks.grass.matches(world, x, y, z);
     }
 
@@ -179,6 +184,10 @@ public class GrassRenderer extends BlockRenderer {
 
     private static boolean renderBaseBlockWithOverrides(IBlockAccess world, int x, int y, int z, Block block,
         RenderBlocks renderer, boolean isConnected, boolean hasSnowAbove, Block blockAbove) {
+        if (isConnected && TFCIntegration.grass.matchesNoMeta(block)) {
+            isConnected = false;
+        }
+
         if (isConnected) {
             if (hasSnowAbove & Configs.ConnectedGrass.snowEnabled) {
                 IIcon snowTop = blockAbove.getIcon(world, x, y + 1, z, 1);

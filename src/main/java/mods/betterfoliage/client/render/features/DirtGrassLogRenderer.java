@@ -44,9 +44,12 @@ public class DirtGrassLogRenderer extends BlockRenderer {
             int sideX = x + side.offsetX;
             int sideY = y + side.offsetY;
             int sideZ = z + side.offsetZ;
-            if (GrassRenderer.isEligibleAsGrassBase(world, sideX, sideY, sideZ)) {
+
+            // Weaker check than isEligibleAsGrassBase(), because this will be rendered as a normal grass block
+            // instead of as connected grass
+            Block sideBlock = world.getBlock(sideX, sideY, sideZ);
+            if (Configs.Blocks.grass.matches(sideBlock, world, sideX, sideY, sideZ)) {
                 IOffsetSpriteRenderer offsetRenderer = (IOffsetSpriteRenderer) renderer;
-                Block sideBlock = world.getBlock(sideX, sideY, sideZ);
 
                 offsetRenderer.betterfoliage$setSpriteOffset(side.offsetX, side.offsetY, side.offsetZ);
                 boolean renderResult = RenderUtils.renderBaseBlock(x, y, z, sideBlock, renderer);

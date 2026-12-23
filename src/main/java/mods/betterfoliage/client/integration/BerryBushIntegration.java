@@ -8,12 +8,13 @@ import net.minecraft.block.Block;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
 
+/// Handles differently sized leaf blocks (bushes) from any mod, as long as they're centered on the ground.
 public class BerryBushIntegration {
 
     private static final BlockFilter berryBush;
 
     static {
-        BetterFoliageMod.log.info("Attempting mod integration for Berry Bushes");
+        BetterFoliageMod.log.info("Initializing mod integration for Berry Bushes");
 
         List<String> filterClasses = new ArrayList<>(4);
 
@@ -35,7 +36,7 @@ public class BerryBushIntegration {
 
         if (filterClasses.isEmpty()) {
             BetterFoliageMod.log.info(
-                "Skipping berry bush integration, No valid mods found: {}, {} or {}",
+                "Skipping berry bush integration, no valid mods found: {}, {} or {}",
                 Mod.NATURA.modName,
                 Mod.TCON.modName,
                 Mod.MANAMETAL.modName);

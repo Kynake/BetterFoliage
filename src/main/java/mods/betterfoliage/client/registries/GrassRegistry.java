@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.IIcon;
 
 import mods.betterfoliage.BetterFoliageMod;
+import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.resource.StitchListener;
 import mods.betterfoliage.config.Configs;
@@ -46,6 +47,7 @@ public class GrassRegistry extends StitchListener {
         grasses.clear();
         BetterFoliageMod.log.info("Initializing Grass Registry");
 
+        // Normal register cases
         for (Object obj : Block.blockRegistry) {
             if (!(obj instanceof Block block)) continue;
 
@@ -60,9 +62,15 @@ public class GrassRegistry extends StitchListener {
                 return original;
             });
         }
+
+        registerSpecialCases(atlas);
     }
 
     public void registerGrass(IIcon sprite) {
         grasses.put(sprite, new GrassInfo(sprite));
+    }
+
+    private void registerSpecialCases(TextureMap atlas) {
+        GT6Integration.registerGT6Grass(atlas, this);
     }
 }

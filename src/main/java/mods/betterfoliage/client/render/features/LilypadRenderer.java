@@ -10,6 +10,7 @@ import net.minecraft.world.IBlockAccess;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.GT5UIntegration;
+import mods.betterfoliage.client.integration.ManaMetalIntegration;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -48,7 +49,6 @@ public class LilypadRenderer extends BlockRenderer {
         return Configs.Lilypad.enabled && Configs.Blocks.lilypad.matches(world, x, y, z);
     }
 
-    // TODO: Add GT6 Lotus support
     // TODO: Improve rendering with shader waves (for base block and roots)
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
@@ -59,15 +59,17 @@ public class LilypadRenderer extends BlockRenderer {
         if (!renderResult) return false;
 
         Tessellator tess = Tessellator.instance;
-        renderRoots(world, x, y, z, renderer, tess);
-        renderFlower(world, x, y, z, renderer, tess);
+        renderRoots(world, x, y, z, block, renderer, tess);
+        renderFlower(world, x, y, z, block, renderer, tess);
 
         return true;
     }
 
-    private void renderRoots(IBlockAccess world, int x, int y, int z, RenderBlocks renderer, Tessellator tess) {
-        int coordHash = MathUtils.hashCoords(x, y - 1, z, 375);
+    private void renderRoots(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
+        Tessellator tess) {
+        if (skipRenderRoots(world, x, y, z, block)) return;
 
+        int coordHash = MathUtils.hashCoords(x, y - 1, z, 375);
         double xOffset = (double) x
             + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
         double zOffset = (double) z
@@ -81,12 +83,12 @@ public class LilypadRenderer extends BlockRenderer {
         renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT - 1, zOffset, 1.0f);
     }
 
-    private void renderFlower(IBlockAccess world, int x, int y, int z, RenderBlocks renderer, Tessellator tess) {
-        int coordHash = MathUtils.hashCoords(x, y, z, 375);
+    private void renderFlower(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
+        Tessellator tess) {
+        if (skipRenderFlower(world, x, y, z, block)) return;
 
-        if (MathUtils.hashInverseLerp(coordHash) > Configs.Lilypad.flowerChance) {
-            return;
-        }
+        int coordHash = MathUtils.hashCoords(x, y, z, 375);
+        if (MathUtils.hashInverseLerp(coordHash) > Configs.Lilypad.flowerChance) return;
 
         double xOffset = x
             + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
@@ -100,5 +102,20 @@ public class LilypadRenderer extends BlockRenderer {
 
         tess.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
         renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
+    }
+
+    private static boolean skipRenderRoots(IBlockAccess world, int x, int y, int z, Block lilypad) {
+        if (ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)) {
+            return !ManaMetalIntegration.isLilypadRootMetaCorrect(world.getBlockMetadata(x, y, z));
+        }
+
+        return false;
+    }
+
+    private static boolean skipRenderFlower(IBlockAccess world, int x, int y, int z, Block lilypad) {
+        if (ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)) return true;
+
+        // TODO: Add GT6 Lotus support
+        return false;
     }
 }
