@@ -10,6 +10,7 @@ import com.bioxx.tfc.Blocks.Terrain.BlockGrass;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
+import mods.betterfoliage.config.blockfilters.BlockFilterEmpty;
 
 public class TFCIntegration {
 
@@ -25,9 +26,9 @@ public class TFCIntegration {
             verticalLogs = BlockFilter.createClassOnlyFilter(BlockLogVert.class, BlockLogNatural.class);
         } else {
             BetterFoliageMod.log.error("Tried to access TFCIntegration class without {} present!", Mod.TFC.modName);
-            grass = null;
-            horizontalLogs = null;
-            verticalLogs = null;
+            grass = BlockFilterEmpty.getInstance();
+            horizontalLogs = BlockFilterEmpty.getInstance();
+            verticalLogs = BlockFilterEmpty.getInstance();
         }
     }
 
