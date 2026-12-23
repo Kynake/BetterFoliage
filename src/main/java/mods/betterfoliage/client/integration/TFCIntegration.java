@@ -1,5 +1,8 @@
 package mods.betterfoliage.client.integration;
 
+import javax.annotation.Nullable;
+
+import net.minecraft.block.Block;
 import net.minecraft.util.IIcon;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -44,5 +47,18 @@ public class TFCIntegration {
 
         return side == ForgeDirection.WEST.ordinal() || side == ForgeDirection.EAST.ordinal() ? faceSprites[index]
             : sideSprites[index];
+    }
+
+    public static @Nullable ForgeDirection getTFCLogAxis(Block log, int meta) {
+        // Test horizontal logs first, since they're a subclass of the vertical logs
+        if (horizontalLogs.matchesNoMeta(log)) {
+            return isLogFacingNorthSouth(meta) ? ForgeDirection.SOUTH : ForgeDirection.EAST;
+        }
+
+        if (verticalLogs.matchesNoMeta(log)) {
+            return ForgeDirection.UP;
+        }
+
+        return null;
     }
 }

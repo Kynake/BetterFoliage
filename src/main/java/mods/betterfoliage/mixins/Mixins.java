@@ -60,9 +60,7 @@ public enum Mixins implements IMixins {
     TFC(new MixinBuilder()
         .addClientMixins(
             "tfc.MixinBlockLogHoriz",
-            "tfc.MixinBlockLogHoriz2",
-            "betterfoliage.tfc.MixinLogRenderer",
-            "betterfoliage.tfc.MixinGrassRenderer")
+            "tfc.MixinBlockLogHoriz2")
         .addRequiredMod(Mod.TFC)
         .setPhase(Phase.LATE)),
     FALSETWEAKS_EARLY(new MixinBuilder()
