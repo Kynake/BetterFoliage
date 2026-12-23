@@ -19,16 +19,13 @@ public class TFCIntegration {
     public static final BlockFilter verticalLogs;
 
     static {
-        BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.TFC.modName);
         if (Mod.TFC.isLoaded()) {
+            BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.TFC.modName);
             grass = BlockFilter.createClassOnlyFilter(BlockGrass.class);
             horizontalLogs = BlockFilter.createClassOnlyFilter(BlockLogHoriz.class);
             verticalLogs = BlockFilter.createClassOnlyFilter(BlockLogVert.class, BlockLogNatural.class);
         } else {
-            BetterFoliageMod.log.error("Tried to access TFCIntegration class without {} present!", Mod.TFC.modName);
-            grass = BlockFilterEmpty.getInstance();
-            horizontalLogs = BlockFilterEmpty.getInstance();
-            verticalLogs = BlockFilterEmpty.getInstance();
+            grass = horizontalLogs = verticalLogs = BlockFilterEmpty.getInstance();
         }
     }
 
@@ -43,7 +40,6 @@ public class TFCIntegration {
         if (isLogFacingNorthSouth(meta)) {
             return side == ForgeDirection.NORTH.ordinal() || side == ForgeDirection.SOUTH.ordinal() ? faceSprites[index]
                 : sideSprites[index];
-
         }
 
         return side == ForgeDirection.WEST.ordinal() || side == ForgeDirection.EAST.ordinal() ? faceSprites[index]

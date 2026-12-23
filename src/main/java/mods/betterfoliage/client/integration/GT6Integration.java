@@ -10,6 +10,7 @@ import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.client.registries.GrassRegistry;
 import mods.betterfoliage.client.registries.LeafRegistry;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
+import mods.betterfoliage.config.blockfilters.BlockFilterEmpty;
 import mods.betterfoliage.mixins.interfaces.gt6.ITreeHoleMTE;
 
 public class GT6Integration {
@@ -22,12 +23,11 @@ public class GT6Integration {
     private static final String[] grassTypes = { "BROWN", "DARK", "LIGHT", "MEDIUM", "NORMAL", "YELLOW" };
 
     static {
-        BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.GT6.modName);
         if (Mod.GT6.isLoaded()) {
+            BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.GT6.modName);
             treeHole = new BlockFilterTreeHole();
         } else {
-            BetterFoliageMod.log.error("Tried to access GT6Integration class without {} present!", Mod.GT6.modName);
-            treeHole = null;
+            treeHole = BlockFilterEmpty.getInstance();
         }
     }
 

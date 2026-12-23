@@ -15,13 +15,12 @@ public class ManaMetalIntegration {
     public static final BlockFilter tappedMaple;
 
     static {
-        BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.MANAMETAL.modName);
-        if (!Mod.MANAMETAL.isLoaded()) {
-            BetterFoliageMod.log
-                .error("Tried to access ManaMetalIntegration class without {} present!", Mod.MANAMETAL.modName);
-            lilypad = BlockFilterEmpty.getInstance();
-        } else {
+
+        if (Mod.MANAMETAL.isLoaded()) {
+            BetterFoliageMod.log.info("Initializing mod integration: {}", Mod.MANAMETAL.modName);
             lilypad = new BlockFilterManaMetalLilypad();
+        } else {
+            lilypad = BlockFilterEmpty.getInstance();
         }
         tappedMaple = BlockFilter
             .createClassOnlyFilter("project.studio.manametalmod.produce.farming.BlockLogMapleSyrup");
