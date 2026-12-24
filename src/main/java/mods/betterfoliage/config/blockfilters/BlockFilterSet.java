@@ -6,10 +6,12 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.block.Block;
 
+import mods.betterfoliage.utils.BlockUtils;
+
 public class BlockFilterSet extends BlockFilterReloadable {
 
     // TODO consider using fastutils
-    private final Map<Long, Boolean> blockCache;
+    private final Map<Integer, Boolean> blockCache;
     private final BlockFilterRule[] rules;
 
     private final boolean requiresResourceReload;
@@ -22,9 +24,7 @@ public class BlockFilterSet extends BlockFilterReloadable {
 
     @Override
     public boolean matches(Block block, int metadata) {
-        final int blockID = Block.blockRegistry.getIDForObject(block);
-        final Long metaKey = (((long) blockID) << Integer.SIZE) | (metadata & 0xFFFFFFFFL);
-
+        final int metaKey = BlockUtils.getBlockHash(block, metadata);
         Boolean res = blockCache.get(metaKey);
         if (res != null) {
             return res;

@@ -25,4 +25,12 @@ public final class BlockUtils {
         int color = block.colorMultiplier(world, x, y, z);
         return GT5UIntegration.applyPollutionTintStandard(color, block, x, z);
     }
+
+    public static int getBlockHash(Block block, int metadata) {
+        final int blockID = Block.blockRegistry.getIDForObject(block);
+
+        // Both the ID and meta can only go up to an unsigned 16-bit int, even when using NotEnoughIDs,
+        // So both can exactly fit in a 32-bit integer.
+        return (blockID << 16) | (metadata & 0xFFFF);
+    }
 }
