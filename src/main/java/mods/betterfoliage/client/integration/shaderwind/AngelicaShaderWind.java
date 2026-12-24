@@ -1,6 +1,7 @@
 package mods.betterfoliage.client.integration.shaderwind;
 
 import net.coderbot.iris.Iris;
+import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
 import mods.betterfoliage.client.integration.Mod;
@@ -15,8 +16,25 @@ public class AngelicaShaderWind extends ShaderWindProvider {
     private AngelicaShaderWind() {}
 
     @Override
-    protected void beforeApply() {
-        Iris.setShaderMaterialOverride(Blocks.tallgrass, 1);
+    protected boolean isUsingShaders() {
+        return Iris.getIrisConfig()
+            .areShadersEnabled();
+    }
+
+    @Override
+    protected void beforeApply(WindType type) {
+        Block material;
+        int meta;
+
+        if (type == WindType.Waves) {
+            material = Blocks.waterlily;
+            meta = 0;
+        } else {
+            material = Blocks.tallgrass;
+            meta = 1;
+        }
+
+        Iris.setShaderMaterialOverride(material, meta);
     }
 
     @Override

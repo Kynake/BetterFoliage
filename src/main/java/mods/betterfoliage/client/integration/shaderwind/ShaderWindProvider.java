@@ -7,7 +7,9 @@ public abstract class ShaderWindProvider {
 
     protected static ShaderWindProvider instance = null;
 
-    protected abstract void beforeApply();
+    protected abstract boolean isUsingShaders();
+
+    protected abstract void beforeApply(WindType type);
 
     protected abstract void afterApplySuccess();
 
@@ -17,11 +19,9 @@ public abstract class ShaderWindProvider {
         return Mod.ANGELICA.isLoaded() || Mod.SWANSONG.isLoaded();
     }
 
-    public static boolean applyShaderWind() {
-        if (!Configs.ModCompat.shaderWind) return false;
-        if (instance != null) {
-            instance.beforeApply();
-        }
+    public static boolean applyShaderWind(WindType type) {
+        if (instance == null || !Configs.ModCompat.shaderWind || !instance.isUsingShaders()) return false;
+        instance.beforeApply(type);
         return true;
     }
 
@@ -31,5 +31,10 @@ public abstract class ShaderWindProvider {
             instance.afterApplySuccess();
         }
         instance.afterApplyAlways();
+    }
+
+    public enum WindType {
+        Wind,
+        Waves,
     }
 }
