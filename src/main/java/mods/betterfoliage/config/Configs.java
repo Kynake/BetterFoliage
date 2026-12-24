@@ -16,7 +16,7 @@ import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.Mod;
 import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
-import mods.betterfoliage.config.blockfilters.BlockFilterSet;
+import mods.betterfoliage.config.blockfilters.BlockFilterReloadable;
 
 public final class Configs {
 
@@ -27,16 +27,16 @@ public final class Configs {
 
     public static class Blocks {
 
-        public static BlockFilterSet dirt;
-        public static BlockFilterSet grass;
-        public static BlockFilterSet obstructShortGrass;
-        public static BlockFilterSet extraLeaves;
-        public static BlockFilterSet fallingLeaves;
-        public static BlockFilterSet logs;
-        public static BlockFilterSet sand;
-        public static BlockFilterSet lilypad;
-        public static BlockFilterSet cactus;
-        public static BlockFilterSet soulsand;
+        public static BlockFilterReloadable dirt;
+        public static BlockFilterReloadable grass;
+        public static BlockFilterReloadable obstructShortGrass;
+        public static BlockFilterReloadable extraLeaves;
+        public static BlockFilterReloadable fallingLeaves;
+        public static BlockFilterReloadable logs;
+        public static BlockFilterReloadable sand;
+        public static BlockFilterReloadable lilypad;
+        public static BlockFilterReloadable cactus;
+        public static BlockFilterReloadable soulsand;
 
         public static void init(final Configuration config) {
             // Build category
@@ -106,8 +106,7 @@ public final class Configs {
         }
 
         public static boolean requiresResourceReload() {
-            return grass.requiresResourceReload || extraLeaves.requiresResourceReload
-                || fallingLeaves.requiresResourceReload;
+            return grass.requiresReload() || extraLeaves.requiresReload() || fallingLeaves.requiresReload();
         }
     }
 

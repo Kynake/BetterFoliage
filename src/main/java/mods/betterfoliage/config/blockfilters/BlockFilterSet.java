@@ -6,7 +6,7 @@ import java.util.Map;
 
 import net.minecraft.block.Block;
 
-public class BlockFilterSet extends BlockFilter {
+public class BlockFilterSet extends BlockFilterReloadable {
 
     // TODO consider using fastutils
     private final Map<Long, Boolean> blockCache;
@@ -14,7 +14,7 @@ public class BlockFilterSet extends BlockFilter {
 
     public final boolean requiresResourceReload;
 
-    protected BlockFilterSet(final List<BlockFilterRule> rules, BlockFilterSet previous) {
+    protected BlockFilterSet(List<BlockFilterRule> rules, BlockFilterReloadable previous) {
         this.rules = rules;
         blockCache = new HashMap<>();
         requiresResourceReload = isDifferentRuleOrderFromPrevious(previous);
@@ -56,8 +56,9 @@ public class BlockFilterSet extends BlockFilter {
         return false;
     }
 
-    private boolean isDifferentRuleOrderFromPrevious(BlockFilterSet prev) {
-        if (prev == null) return false;
+    private boolean isDifferentRuleOrderFromPrevious(BlockFilterReloadable previousFilter) {
+        if (previousFilter == null) return false;
+        if (!(previousFilter instanceof BlockFilterSet prev)) return true;
         if (prev.rules == null || rules.size() > prev.rules.size()) return true;
 
         int offset = 0;
@@ -83,5 +84,10 @@ public class BlockFilterSet extends BlockFilter {
         }
 
         return false;
+    }
+
+    @Override
+    public boolean requiresReload() {
+        return requiresResourceReload;
     }
 }
