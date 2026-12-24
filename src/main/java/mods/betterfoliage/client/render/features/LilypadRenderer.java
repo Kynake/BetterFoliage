@@ -10,6 +10,7 @@ import net.minecraft.world.IBlockAccess;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.GT5UIntegration;
+import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.integration.ManaMetalIntegration;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
@@ -85,7 +86,7 @@ public class LilypadRenderer extends BlockRenderer {
 
     private void renderFlower(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
         Tessellator tess) {
-        if (skipRenderFlower(world, x, y, z, block)) return;
+        if (skipRenderFlower(block)) return;
 
         int coordHash = MathUtils.hashCoords(x, y, z, 375);
         if (MathUtils.hashInverseLerp(coordHash) > Configs.Lilypad.flowerChance) return;
@@ -112,10 +113,7 @@ public class LilypadRenderer extends BlockRenderer {
         return false;
     }
 
-    private static boolean skipRenderFlower(IBlockAccess world, int x, int y, int z, Block lilypad) {
-        if (ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)) return true;
-
-        // TODO: Add GT6 Lotus support
-        return false;
+    private static boolean skipRenderFlower(Block lilypad) {
+        return GT6Integration.lilypad.matchesNoMeta(lilypad) || ManaMetalIntegration.lilypad.matchesNoMeta(lilypad);
     }
 }

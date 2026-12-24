@@ -16,6 +16,8 @@ import mods.betterfoliage.mixins.interfaces.gt6.ITreeHoleMTE;
 public class GT6Integration {
 
     public static final BlockFilter treeHole;
+    public static final BlockFilter lilypad;
+
     private static final String[] leafTypes = { "BLUEMAHOE", "BLUESPRUCE", "BLUESPRUCE_XMAS", "CINNAMON", "COCONUT",
         "HAZEL", "MAPLE", "MAPLE_BROWN", "MAPLE_ORANGE", "MAPLE_RED", "MAPLE_YELLOW", "RAINBOWOOD", "RUBBER",
         "WILLOW" };
@@ -29,6 +31,8 @@ public class GT6Integration {
         } else {
             treeHole = BlockFilterEmpty.getInstance();
         }
+
+        lilypad = BlockFilter.createClassOnlyFilter("gregtech.blocks.plants.BlockGlowtus");
     }
 
     public static boolean isGT6Loaded() {
