@@ -2,6 +2,7 @@ package mods.betterfoliage.client.render;
 
 import net.minecraft.client.renderer.Tessellator;
 
+import mods.betterfoliage.client.integration.shaders.ShaderProvider;
 import mods.betterfoliage.utils.MathUtils;
 
 public final class ShadingInfo {
@@ -23,7 +24,11 @@ public final class ShadingInfo {
     }
 
     /// Apply without updating
-    private static void applyShading(final Tessellator tess, final int brightness, final int color, final float ao) {
+    private static void applyShading(final Tessellator tess, final int brightness, final int color, float ao) {
+        if (ShaderProvider.isUsingShaders()) {
+            ao = 1f;
+        }
+
         final float r = ao * (float) (color >> 16 & 0xFF) / 255.0f;
         final float g = ao * (float) (color >> 8 & 0xFF) / 255.0f;
         final float b = ao * (float) (color & 0xFF) / 255.0f;
@@ -131,8 +136,9 @@ public final class ShadingInfo {
 
     private void setRGB(final int color) {
         pureColor = color;
-        r = ambientOcclusion * (float) (color >> 16 & 0xFF) / 255.0f;
-        g = ambientOcclusion * (float) (color >> 8 & 0xFF) / 255.0f;
-        b = ambientOcclusion * (float) (color & 0xFF) / 255.0f;
+        final float ao = ShaderProvider.isUsingShaders() ? 1f : ambientOcclusion;
+        r = ao * (float) (color >> 16 & 0xFF) / 255.0f;
+        g = ao * (float) (color >> 8 & 0xFF) / 255.0f;
+        b = ao * (float) (color & 0xFF) / 255.0f;
     }
 }
