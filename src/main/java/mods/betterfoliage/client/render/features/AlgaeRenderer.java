@@ -10,6 +10,7 @@ import net.minecraft.world.IBlockAccess;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.GT5UIntegration;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -93,12 +94,22 @@ public class AlgaeRenderer extends BlockRenderer {
 
             IIcon secondSprite = algae.getSpriteForCoord(x, yOffset, z, 6);
             algaeRenderer.betterfoliage$setSecondSprite(secondSprite);
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, Configs.Algae.size);
+            renderAlgae(renderer, sprite, xOffset, yOffset, zOffset);
             algaeRenderer.betterfoliage$setSecondSprite(null);
         } else {
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, Configs.Algae.size);
+            renderAlgae(renderer, sprite, xOffset, yOffset, zOffset);
         }
 
         return true;
+    }
+
+    private static void renderAlgae(RenderBlocks renderer, IIcon sprite, double xOffset, int yOffset, double zOffset) {
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Wind);
+            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, Configs.Algae.size);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 }
