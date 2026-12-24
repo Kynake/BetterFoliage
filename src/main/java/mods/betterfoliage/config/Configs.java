@@ -16,7 +16,7 @@ import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.Mod;
 import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.config.blockfilters.BlockFilter;
-import mods.betterfoliage.config.blockfilters.BlockFilterResources;
+import mods.betterfoliage.config.blockfilters.BlockFilterRuleset;
 
 public final class Configs {
 
@@ -27,16 +27,16 @@ public final class Configs {
 
     public static class Blocks {
 
-        public static BlockFilterResources dirt;
-        public static BlockFilterResources grass;
-        public static BlockFilterResources obstructShortGrass;
-        public static BlockFilterResources extraLeaves;
-        public static BlockFilterResources fallingLeaves;
-        public static BlockFilterResources logs;
-        public static BlockFilterResources sand;
-        public static BlockFilterResources lilypad;
-        public static BlockFilterResources cactus;
-        public static BlockFilterResources soulsand;
+        public static BlockFilterRuleset dirt;
+        public static BlockFilterRuleset grass;
+        public static BlockFilterRuleset obstructShortGrass;
+        public static BlockFilterRuleset extraLeaves;
+        public static BlockFilterRuleset fallingLeaves;
+        public static BlockFilterRuleset logs;
+        public static BlockFilterRuleset sand;
+        public static BlockFilterRuleset lilypad;
+        public static BlockFilterRuleset cactus;
+        public static BlockFilterRuleset soulsand;
 
         public static void init(final Configuration config) {
             // Build category

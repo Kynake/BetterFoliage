@@ -17,9 +17,9 @@ import mods.betterfoliage.utils.ClassUtils;
 
 public abstract class BlockFilter {
 
-    public static BlockFilterResources parseBlockFilterSet(final String[] userConfigs, final ResourceLocation location,
-        final BlockFilterResources previous) {
-        List<BlockFilterRule> rules = new ArrayList<>();
+    public static BlockFilterRuleset parseBlockFilterSet(final String[] userConfigs, final ResourceLocation location,
+        final BlockFilterRuleset previous) {
+        List<FilterRule> rules = new ArrayList<>();
 
         // Get filters from player's config file (highest priority)
         List<String> blockingFilters = new ArrayList<>();
@@ -41,14 +41,14 @@ public abstract class BlockFilter {
         }
 
         for (final String blockingFilter : blockingFilters) {
-            BlockFilterRule rule = BlockFilterRule.parseFilter(blockingFilter);
+            FilterRule rule = FilterRule.parseFilter(blockingFilter);
             if (rule != null) {
                 rules.add(rule);
             }
         }
 
         for (final String standardFilter : standardFilters) {
-            BlockFilterRule rule = BlockFilterRule.parseFilter(standardFilter);
+            FilterRule rule = FilterRule.parseFilter(standardFilter);
             if (rule != null) {
                 rules.add(rule);
             }
@@ -57,13 +57,13 @@ public abstract class BlockFilter {
         // Get filters from resourcepacks (in order of priority)
         final List<String> combinedResourceFilters = ResourceUtils.assembleFiltersByResource(location);
         for (final String filter : combinedResourceFilters) {
-            BlockFilterRule rule = BlockFilterRule.parseFilter(filter);
+            FilterRule rule = FilterRule.parseFilter(filter);
             if (rule != null) {
                 rules.add(rule);
             }
         }
 
-        return new BlockFilterSet(rules, previous);
+        return BlockFilterRuleset.getBestBlockFilter(rules, previous);
     }
 
     public static BlockFilter createClassOnlyFilter(String... classPaths) {
@@ -103,7 +103,7 @@ public abstract class BlockFilter {
 
     public abstract boolean matchesNoMeta(final Block block);
 
-    protected static class BlockFilterRule {
+    protected static class FilterRule {
 
         public final boolean isBlockingRule;
 
@@ -115,7 +115,7 @@ public abstract class BlockFilter {
         // Filter by class
         public final Class<?> blockClass;
 
-        public static BlockFilterRule parseFilter(String filter) {
+        public static FilterRule parseFilter(String filter) {
             if (ResourceUtils.isCommentOrEmpty(filter)) {
                 return null;
             }
@@ -138,7 +138,7 @@ public abstract class BlockFilter {
                 try {
                     final Class<?> blockClass = Class.forName(filter);
                     BetterFoliageMod.log.info("Generated {}class filter for {}", isBlocking ? "blocking " : "", filter);
-                    return new BlockFilterRule(isBlocking, blockClass);
+                    return new FilterRule(isBlocking, blockClass);
                 } catch (Throwable ignored) {
                     BetterFoliageMod.log
                         .debug("Skipping block filter, class not found (probably a missing mod): {}", filter);
@@ -215,17 +215,17 @@ public abstract class BlockFilter {
                 mod,
                 blockName,
                 metadata != -1 ? ":" + metadata : "");
-            return new BlockFilterRule(isBlocking, block, metadata);
+            return new FilterRule(isBlocking, block, metadata);
         }
 
-        public BlockFilterRule(final boolean isBlocking, final Block block, final int blockMetadata) {
+        public FilterRule(final boolean isBlocking, final Block block, final int blockMetadata) {
             this.isBlockingRule = isBlocking;
             this.block = block;
             this.blockMetadata = blockMetadata;
             this.blockClass = null;
         }
 
-        public BlockFilterRule(final boolean isBlocking, final Class<?> blockClass) {
+        public FilterRule(final boolean isBlocking, final Class<?> blockClass) {
             this.isBlockingRule = isBlocking;
             this.block = null;
             this.blockMetadata = -1;
@@ -244,7 +244,7 @@ public abstract class BlockFilter {
             return blockClass != null ? blockClass.isAssignableFrom(block.getClass()) : this.block == block;
         }
 
-        public boolean equalsRule(BlockFilterRule other) {
+        public boolean equalsRule(FilterRule other) {
             return isBlockingRule == other.isBlockingRule && blockMetadata == other.blockMetadata
                 && block == other.block
                 && blockClass == other.blockClass;
