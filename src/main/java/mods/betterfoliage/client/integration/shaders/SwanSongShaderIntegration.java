@@ -1,4 +1,4 @@
-package mods.betterfoliage.client.integration.shaderwind;
+package mods.betterfoliage.client.integration.shaders;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -8,17 +8,17 @@ import com.ventooth.swansong.shader.ShaderEntityData;
 
 import mods.betterfoliage.client.integration.Mod;
 
-public class SwanSongShaderWind extends ShaderWindProvider {
+public class SwanSongShaderIntegration extends ShaderProvider {
 
     public static void init() {
         if (!(instance == null && Mod.SWANSONG.isLoaded())) return;
-        instance = new SwanSongShaderWind();
+        instance = new SwanSongShaderIntegration();
     }
 
-    private SwanSongShaderWind() {}
+    private SwanSongShaderIntegration() {}
 
     @Override
-    protected boolean isUsingShaders() {
+    protected boolean shaderEnabled() {
         return ShaderEngine.isInitialized();
     }
 

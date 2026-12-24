@@ -2757,7 +2757,6 @@ public class LogRenderer extends BlockRenderer {
                 containers[1].applyShading(tess);
                 tess.addVertexWithUV(frontCounterCenterX, frontCounterCenterY, frontCounterCenterZ, counterU, counterV);
             } else {
-
                 containers[0].applyShading(tess);
 
                 tess.addVertexWithUV(frontCenterX, frontCenterY, frontCenterZ, midU, midV);

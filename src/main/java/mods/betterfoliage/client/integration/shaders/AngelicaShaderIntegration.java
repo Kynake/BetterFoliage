@@ -1,4 +1,4 @@
-package mods.betterfoliage.client.integration.shaderwind;
+package mods.betterfoliage.client.integration.shaders;
 
 import net.coderbot.iris.Iris;
 import net.minecraft.block.Block;
@@ -6,17 +6,17 @@ import net.minecraft.init.Blocks;
 
 import mods.betterfoliage.client.integration.Mod;
 
-public class AngelicaShaderWind extends ShaderWindProvider {
+public class AngelicaShaderIntegration extends ShaderProvider {
 
     public static void init() {
         if (!(instance == null && Mod.ANGELICA.isLoaded())) return;
-        instance = new AngelicaShaderWind();
+        instance = new AngelicaShaderIntegration();
     }
 
-    private AngelicaShaderWind() {}
+    private AngelicaShaderIntegration() {}
 
     @Override
-    protected boolean isUsingShaders() {
+    protected boolean shaderEnabled() {
         return Iris.getIrisConfig()
             .areShadersEnabled();
     }

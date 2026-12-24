@@ -1,13 +1,14 @@
-package mods.betterfoliage.client.integration.shaderwind;
+package mods.betterfoliage.client.integration.shaders;
 
 import mods.betterfoliage.client.integration.Mod;
 import mods.betterfoliage.config.Configs;
 
-public abstract class ShaderWindProvider {
+/// Provides a general method of interfacing with useful features that shader mods may provide
+public abstract class ShaderProvider {
 
-    protected static ShaderWindProvider instance = null;
+    protected static ShaderProvider instance = null;
 
-    protected abstract boolean isUsingShaders();
+    protected abstract boolean shaderEnabled();
 
     protected abstract void beforeApply(WindType type);
 
@@ -19,8 +20,12 @@ public abstract class ShaderWindProvider {
         return Mod.ANGELICA.isLoaded() || Mod.SWANSONG.isLoaded();
     }
 
+    public static boolean isUsingShaders() {
+        return instance != null && instance.shaderEnabled();
+    }
+
     public static boolean applyShaderWind(WindType type) {
-        if (instance == null || !Configs.ModCompat.shaderWind || !instance.isUsingShaders()) return false;
+        if (instance == null || !Configs.ModCompat.shaderWind || !instance.shaderEnabled()) return false;
         instance.beforeApply(type);
         return true;
     }

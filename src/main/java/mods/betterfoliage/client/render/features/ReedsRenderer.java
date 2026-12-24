@@ -10,7 +10,7 @@ import net.minecraft.world.IBlockAccess;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
-import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
+import mods.betterfoliage.client.integration.shaders.ShaderProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -114,10 +114,10 @@ public class ReedsRenderer extends BlockRenderer {
         float scale) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
             renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, scale);
         } finally {
-            ShaderWindProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(applySuccess);
         }
     }
 }

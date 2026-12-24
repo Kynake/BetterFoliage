@@ -10,7 +10,7 @@ import net.minecraft.world.IBlockAccess;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.TFCIntegration;
-import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
+import mods.betterfoliage.client.integration.shaders.ShaderProvider;
 import mods.betterfoliage.client.registries.GrassRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
@@ -175,10 +175,10 @@ public class GrassRenderer extends BlockRenderer {
         double zOffset) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
             renderer.drawCrossedSquares(sprite, xOffset, shortGrassHeight, zOffset, Configs.ShortGrass.size);
         } finally {
-            ShaderWindProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(applySuccess);
         }
     }
 

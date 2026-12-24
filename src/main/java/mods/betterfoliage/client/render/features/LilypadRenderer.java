@@ -12,7 +12,7 @@ import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.GT5UIntegration;
 import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.integration.ManaMetalIntegration;
-import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
+import mods.betterfoliage.client.integration.shaders.ShaderProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -63,10 +63,10 @@ public class LilypadRenderer extends BlockRenderer {
         boolean renderResult;
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
             renderResult = baseRenderer.betterfoliage$renderBaseBlock(block, x, y, z);
         } finally {
-            ShaderWindProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(applySuccess);
         }
 
         if (!renderResult) return false;
@@ -95,11 +95,11 @@ public class LilypadRenderer extends BlockRenderer {
 
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
             float distance = applySuccess ? SHADER_ROOTS_DISTANCE : ROOTS_DISTANCE;
             renderer.drawCrossedSquares(sprite, xOffset, y + distance, zOffset, 1.0f);
         } finally {
-            ShaderWindProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(applySuccess);
         }
     }
 
@@ -123,10 +123,10 @@ public class LilypadRenderer extends BlockRenderer {
 
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
             renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
         } finally {
-            ShaderWindProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(applySuccess);
         }
     }
 
