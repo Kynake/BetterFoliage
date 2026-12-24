@@ -17,8 +17,8 @@ import mods.betterfoliage.utils.ClassUtils;
 
 public abstract class BlockFilter {
 
-    public static BlockFilterReloadable parseBlockFilterSet(final String[] userConfigs, final ResourceLocation location,
-        final BlockFilterReloadable previous) {
+    public static BlockFilterResources parseBlockFilterSet(final String[] userConfigs, final ResourceLocation location,
+        final BlockFilterResources previous) {
         List<BlockFilterRule> rules = new ArrayList<>();
 
         // Get filters from player's config file (highest priority)

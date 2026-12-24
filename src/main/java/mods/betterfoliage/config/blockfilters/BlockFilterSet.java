@@ -8,16 +8,16 @@ import net.minecraft.block.Block;
 
 import mods.betterfoliage.utils.BlockUtils;
 
-public class BlockFilterSet extends BlockFilterReloadable {
+public class BlockFilterSet extends BlockFilterResources {
 
     // TODO consider using fastutils
     private final Map<Integer, Boolean> blockCache;
-    private final BlockFilterRule[] rules;
+    private final BlockFilter.BlockFilterRule[] rules;
 
     private final boolean requiresResourceReload;
 
-    protected BlockFilterSet(List<BlockFilterRule> rules, BlockFilterReloadable previous) {
-        this.rules = rules.toArray(new BlockFilterRule[0]);
+    protected BlockFilterSet(List<BlockFilter.BlockFilterRule> rules, BlockFilterResources previous) {
+        this.rules = rules.toArray(new BlockFilter.BlockFilterRule[0]);
         requiresResourceReload = isDifferentRuleOrderFromPrevious(previous);
         blockCache = new ConcurrentHashMap<>();
     }
@@ -36,7 +36,7 @@ public class BlockFilterSet extends BlockFilterReloadable {
     }
 
     protected boolean computeRuleCache(Block block, int metadata) {
-        for (BlockFilterRule rule : rules) {
+        for (BlockFilter.BlockFilterRule rule : rules) {
             if (rule.matchesBlock(block, metadata)) return !rule.isBlockingRule;
         }
         return false;
@@ -44,7 +44,7 @@ public class BlockFilterSet extends BlockFilterReloadable {
 
     @Override
     public boolean matchesNoMeta(Block block) {
-        for (BlockFilterRule rule : rules) {
+        for (BlockFilter.BlockFilterRule rule : rules) {
             if (rule.matchesBlockAnyMeta(block)) {
                 return !rule.isBlockingRule;
             }
@@ -53,7 +53,7 @@ public class BlockFilterSet extends BlockFilterReloadable {
         return false;
     }
 
-    private boolean isDifferentRuleOrderFromPrevious(BlockFilterReloadable previousFilter) {
+    private boolean isDifferentRuleOrderFromPrevious(BlockFilterResources previousFilter) {
         if (previousFilter == null) return false;
         if (!(previousFilter instanceof BlockFilterSet prev)) return true;
         if (prev.rules == null || rules.length > prev.rules.length) return true;
@@ -61,11 +61,11 @@ public class BlockFilterSet extends BlockFilterReloadable {
         int offset = 0;
         for (int i = 0; i < rules.length; i++) {
 
-            BlockFilterRule rule = rules[i];
+            BlockFilter.BlockFilterRule rule = rules[i];
 
             int prevIndex = i + offset;
             while (prevIndex < prev.rules.length) {
-                BlockFilterRule prevRule = prev.rules[prevIndex];
+                BlockFilter.BlockFilterRule prevRule = prev.rules[prevIndex];
                 if (rule.equalsRule(prevRule)) {
                     break;
                 }
