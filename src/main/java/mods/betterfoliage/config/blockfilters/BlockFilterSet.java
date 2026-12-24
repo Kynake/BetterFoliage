@@ -10,12 +10,12 @@ public class BlockFilterSet extends BlockFilterReloadable {
 
     // TODO consider using fastutils
     private final Map<Long, Boolean> blockCache;
-    private final List<BlockFilterRule> rules;
+    private final BlockFilterRule[] rules;
 
     private final boolean requiresResourceReload;
 
     protected BlockFilterSet(List<BlockFilterRule> rules, BlockFilterReloadable previous) {
-        this.rules = rules;
+        this.rules = rules.toArray(new BlockFilterRule[0]);
         requiresResourceReload = isDifferentRuleOrderFromPrevious(previous);
         blockCache = new ConcurrentHashMap<>();
     }
@@ -56,16 +56,16 @@ public class BlockFilterSet extends BlockFilterReloadable {
     private boolean isDifferentRuleOrderFromPrevious(BlockFilterReloadable previousFilter) {
         if (previousFilter == null) return false;
         if (!(previousFilter instanceof BlockFilterSet prev)) return true;
-        if (prev.rules == null || rules.size() > prev.rules.size()) return true;
+        if (prev.rules == null || rules.length > prev.rules.length) return true;
 
         int offset = 0;
-        for (int i = 0; i < rules.size(); i++) {
+        for (int i = 0; i < rules.length; i++) {
 
-            BlockFilterRule rule = rules.get(i);
+            BlockFilterRule rule = rules[i];
 
             int prevIndex = i + offset;
-            while (prevIndex < prev.rules.size()) {
-                BlockFilterRule prevRule = prev.rules.get(prevIndex);
+            while (prevIndex < prev.rules.length) {
+                BlockFilterRule prevRule = prev.rules[prevIndex];
                 if (rule.equalsRule(prevRule)) {
                     break;
                 }
@@ -74,7 +74,7 @@ public class BlockFilterSet extends BlockFilterReloadable {
                 prevIndex++;
             }
 
-            if (prevIndex >= prev.rules.size()) {
+            if (prevIndex >= prev.rules.length) {
                 // Did not match any previous rule
                 return true;
             }
