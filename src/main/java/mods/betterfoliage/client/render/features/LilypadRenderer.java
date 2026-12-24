@@ -12,6 +12,7 @@ import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.GT5UIntegration;
 import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.integration.ManaMetalIntegration;
+import mods.betterfoliage.client.integration.shaderwind.ShaderWindProvider;
 import mods.betterfoliage.client.render.BlockRenderer;
 import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
@@ -23,6 +24,10 @@ import mods.betterfoliage.utils.MathUtils;
 public class LilypadRenderer extends BlockRenderer {
 
     private static final float LILYPAD_HEIGHT = 0.015625f;
+
+    // Distance to place the roots away from the lilypad main body when using shaders or not
+    private static final float ROOTS_DISTANCE = LILYPAD_HEIGHT - 1f;
+    private static final float SHADER_ROOTS_DISTANCE = LILYPAD_HEIGHT * 0.265f - 1f;
 
     private static LilypadRenderer instance;
 
@@ -50,12 +55,19 @@ public class LilypadRenderer extends BlockRenderer {
         return Configs.Lilypad.enabled && Configs.Blocks.lilypad.matches(world, x, y, z);
     }
 
-    // TODO: Improve rendering with shader waves (for base block and roots)
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
         RenderBlocks renderer) {
         final IRendererByType baseRenderer = (IRendererByType) renderer;
-        boolean renderResult = baseRenderer.betterfoliage$renderBaseBlock(block, x, y, z);
+
+        boolean renderResult;
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            renderResult = baseRenderer.betterfoliage$renderBaseBlock(block, x, y, z);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
 
         if (!renderResult) return false;
 
@@ -79,9 +91,16 @@ public class LilypadRenderer extends BlockRenderer {
         IIcon sprite = roots.getSpriteForCoord(x, y - 1, z);
 
         tess.setColorOpaque(0xFF, 0xFF, 0xFF);
-
         tess.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, y - 1, z));
-        renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT - 1, zOffset, 1.0f);
+
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            float distance = applySuccess ? SHADER_ROOTS_DISTANCE : ROOTS_DISTANCE;
+            renderer.drawCrossedSquares(sprite, xOffset, y + distance, zOffset, 1.0f);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 
     private void renderFlower(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
@@ -96,13 +115,19 @@ public class LilypadRenderer extends BlockRenderer {
         double zOffset = z
             + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
 
-        final int flowerColor = GT5UIntegration.applyPollutionTintFlower(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
-        tess.setColorOpaque_I(flowerColor);
-
         IIcon sprite = flowers.getSpriteForCoord(x, y, z);
 
+        final int flowerColor = GT5UIntegration.applyPollutionTintFlower(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
+        tess.setColorOpaque_I(flowerColor);
         tess.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
-        renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
+
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderWindProvider.applyShaderWind(ShaderWindProvider.WindType.Waves);
+            renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
+        } finally {
+            ShaderWindProvider.resetShaderWind(applySuccess);
+        }
     }
 
     private static boolean skipRenderRoots(IBlockAccess world, int x, int y, int z, Block lilypad) {
