@@ -5,72 +5,76 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockAir;
 
 import it.unimi.dsi.fastutil.ints.Int2BooleanOpenHashMap;
 import mods.betterfoliage.utils.BlockUtils;
 
 public class BlockFilterRulesetFastUtils extends BlockFilterRuleset {
 
-    private final Int2BooleanOpenHashMap metaCache;
-    private final Int2BooleanOpenHashMap noMetaCache;
-
-    private final ReadWriteLock metaCacheLock = new ReentrantReadWriteLock();
-    private final ReadWriteLock noMetaCacheLock = new ReentrantReadWriteLock();
+    private final Int2BooleanOpenHashMap cache = new Int2BooleanOpenHashMap();
+    private final ReadWriteLock cacheLock = new ReentrantReadWriteLock();
 
     protected BlockFilterRulesetFastUtils(List<FilterRule> rules, BlockFilterRuleset previous) {
         super(rules, previous);
-        metaCache = new Int2BooleanOpenHashMap();
-        noMetaCache = new Int2BooleanOpenHashMap();
     }
 
     @Override
     public boolean matches(Block block, int metadata) {
+        if (block instanceof BlockAir) return false;
+
+        // When skipping Air blocks, keys here start at 0x0001_0000
+        // (4 bytes for the BlockID, and 4 bytes for the meta)
         int key = BlockUtils.getBlockHash(block, metadata);
 
-        metaCacheLock.readLock()
+        cacheLock.readLock()
             .lock();
         try {
-            if (metaCache.containsKey(key)) return metaCache.get(key);
+            if (cache.containsKey(key)) return cache.get(key);
         } finally {
-            metaCacheLock.readLock()
+            cacheLock.readLock()
                 .unlock();
         }
 
         boolean res = computeRuleWithMeta(block, metadata);
 
-        metaCacheLock.writeLock()
+        cacheLock.writeLock()
             .lock();
         try {
-            metaCache.put(key, res);
+            cache.put(key, res);
             return res;
         } finally {
-            metaCacheLock.writeLock()
+            cacheLock.writeLock()
                 .unlock();
         }
     }
 
     @Override
     public boolean matchesNoMeta(Block block) {
+        if (block instanceof BlockAir) return false;
+
+        // Max key value here is 0x0000_FFFF, since we ignore metadata,
+        // so this will never collide with the keys from the method above.
         int key = Block.getIdFromBlock(block);
 
-        noMetaCacheLock.readLock()
+        cacheLock.readLock()
             .lock();
         try {
-            if (noMetaCache.containsKey(key)) return noMetaCache.get(key);
+            if (cache.containsKey(key)) return cache.get(key);
         } finally {
-            noMetaCacheLock.readLock()
+            cacheLock.readLock()
                 .unlock();
         }
 
         boolean res = computeRuleNoMeta(block);
 
-        noMetaCacheLock.writeLock()
+        cacheLock.writeLock()
             .lock();
         try {
-            noMetaCache.put(key, res);
+            cache.put(key, res);
             return res;
         } finally {
-            noMetaCacheLock.writeLock()
+            cacheLock.writeLock()
                 .unlock();
         }
     }
