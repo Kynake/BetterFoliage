@@ -114,7 +114,7 @@ public class ReedsRenderer extends BlockRenderer {
         float scale) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Grass);
             renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, scale);
         } finally {
             ShaderProvider.resetShaderWind(applySuccess);

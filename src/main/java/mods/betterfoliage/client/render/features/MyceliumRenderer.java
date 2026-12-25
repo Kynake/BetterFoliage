@@ -105,7 +105,7 @@ public class MyceliumRenderer extends BlockRenderer {
         double zOffset) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Grass);
             renderer.drawCrossedSquares(sprite, xOffset, myceliumHeight, zOffset, Configs.ShortGrass.size);
         } finally {
             ShaderProvider.resetShaderWind(applySuccess);

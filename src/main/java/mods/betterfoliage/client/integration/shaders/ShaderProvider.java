@@ -39,7 +39,8 @@ public abstract class ShaderProvider {
     }
 
     public enum WindType {
-        Wind,
+        Leaves,
+        Grass,
         Waves,
     }
 }

@@ -58,87 +58,68 @@ public class LilypadRenderer extends BlockRenderer {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
         RenderBlocks renderer) {
-        final IRendererByType baseRenderer = (IRendererByType) renderer;
-
-        boolean renderResult;
-        boolean applySuccess = false;
+        boolean hasShaderWind = false;
         try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
-            renderResult = baseRenderer.betterfoliage$renderBaseBlock(block, x, y, z);
+            hasShaderWind = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
+
+            final IRendererByType baseRenderer = (IRendererByType) renderer;
+
+            boolean renderResult = baseRenderer.betterfoliage$renderBaseBlock(block, x, y, z);
+
+            if (!renderResult) return false;
+
+            Tessellator tess = Tessellator.instance;
+
+            // Roots
+            if (shouldRenderRoots(world, x, y, z, block)) {
+                int coordHash = MathUtils.hashCoords(x, y - 1, z, 375);
+                double xOffset = (double) x + MathUtils
+                    .hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+                double zOffset = (double) z + MathUtils
+                    .hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+
+                IIcon sprite = roots.getSpriteForCoord(x, y - 1, z);
+
+                tess.setColorOpaque(0xFF, 0xFF, 0xFF);
+                tess.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, y - 1, z));
+
+                float distance = hasShaderWind ? SHADER_ROOTS_DISTANCE : ROOTS_DISTANCE;
+                renderer.drawCrossedSquares(sprite, xOffset, y + distance, zOffset, 1.0f);
+            }
+
+            // Flower
+            int flowerHash = MathUtils.hashCoords(x, y, z, 375);
+            if (shouldRenderFlower(block, flowerHash)) {
+                double xOffset = x + MathUtils
+                    .hashToRange(MathUtils.hash(flowerHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+                double zOffset = z + MathUtils
+                    .hashToRange(MathUtils.hash(flowerHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
+
+                IIcon sprite = flowers.getSpriteForCoord(x, y, z);
+
+                final int flowerColor = GT5UIntegration
+                    .applyPollutionTintFlower(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
+                tess.setColorOpaque_I(flowerColor);
+                tess.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
+
+                renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
+            }
+
+            return true;
         } finally {
-            ShaderProvider.resetShaderWind(applySuccess);
+            ShaderProvider.resetShaderWind(hasShaderWind);
         }
+    }
 
-        if (!renderResult) return false;
-
-        Tessellator tess = Tessellator.instance;
-        renderRoots(world, x, y, z, block, renderer, tess);
-        renderFlower(world, x, y, z, block, renderer, tess);
-
+    private static boolean shouldRenderRoots(IBlockAccess world, int x, int y, int z, Block lilypad) {
+        if (ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)) {
+            return ManaMetalIntegration.isLilypadRootMetaCorrect(world.getBlockMetadata(x, y, z));
+        }
         return true;
     }
 
-    private void renderRoots(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
-        Tessellator tess) {
-        if (skipRenderRoots(world, x, y, z, block)) return;
-
-        int coordHash = MathUtils.hashCoords(x, y - 1, z, 375);
-        double xOffset = (double) x
-            + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
-        double zOffset = (double) z
-            + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
-
-        IIcon sprite = roots.getSpriteForCoord(x, y - 1, z);
-
-        tess.setColorOpaque(0xFF, 0xFF, 0xFF);
-        tess.setBrightness(Blocks.tallgrass.getMixedBrightnessForBlock(world, x, y - 1, z));
-
-        boolean applySuccess = false;
-        try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
-            float distance = applySuccess ? SHADER_ROOTS_DISTANCE : ROOTS_DISTANCE;
-            renderer.drawCrossedSquares(sprite, xOffset, y + distance, zOffset, 1.0f);
-        } finally {
-            ShaderProvider.resetShaderWind(applySuccess);
-        }
-    }
-
-    private void renderFlower(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks renderer,
-        Tessellator tess) {
-        if (skipRenderFlower(block)) return;
-
-        int coordHash = MathUtils.hashCoords(x, y, z, 375);
-        if (MathUtils.hashInverseLerp(coordHash) > Configs.Lilypad.flowerChance) return;
-
-        double xOffset = x
-            + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
-        double zOffset = z
-            + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -Configs.Lilypad.hOffset, Configs.Lilypad.hOffset);
-
-        IIcon sprite = flowers.getSpriteForCoord(x, y, z);
-
-        final int flowerColor = GT5UIntegration.applyPollutionTintFlower(RenderUtils.DEFAULT_COLOR_MULTIPLIER, x, z);
-        tess.setColorOpaque_I(flowerColor);
-        tess.setBrightness(Blocks.red_flower.getMixedBrightnessForBlock(world, x, y, z));
-
-        boolean applySuccess = false;
-        try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Waves);
-            renderer.drawCrossedSquares(sprite, xOffset, y + LILYPAD_HEIGHT, zOffset, Configs.Lilypad.flowerSize);
-        } finally {
-            ShaderProvider.resetShaderWind(applySuccess);
-        }
-    }
-
-    private static boolean skipRenderRoots(IBlockAccess world, int x, int y, int z, Block lilypad) {
-        if (ManaMetalIntegration.lilypad.matchesNoMeta(lilypad)) {
-            return !ManaMetalIntegration.isLilypadRootMetaCorrect(world.getBlockMetadata(x, y, z));
-        }
-
-        return false;
-    }
-
-    private static boolean skipRenderFlower(Block lilypad) {
-        return GT6Integration.lilypad.matchesNoMeta(lilypad) || ManaMetalIntegration.lilypad.matchesNoMeta(lilypad);
+    private static boolean shouldRenderFlower(Block lilypad, int hash) {
+        if (MathUtils.hashInverseLerp(hash) > Configs.Lilypad.flowerChance) return false;
+        return !(GT6Integration.lilypad.matchesNoMeta(lilypad) || ManaMetalIntegration.lilypad.matchesNoMeta(lilypad));
     }
 }

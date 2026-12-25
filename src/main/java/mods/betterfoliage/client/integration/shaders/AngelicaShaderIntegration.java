@@ -4,6 +4,7 @@ import net.coderbot.iris.Iris;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
+import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.client.integration.Mod;
 
 public class AngelicaShaderIntegration extends ShaderProvider {
@@ -26,12 +27,26 @@ public class AngelicaShaderIntegration extends ShaderProvider {
         Block material;
         int meta;
 
-        if (type == WindType.Waves) {
-            material = Blocks.waterlily;
-            meta = 0;
-        } else {
-            material = Blocks.tallgrass;
-            meta = 1;
+        switch (type) {
+            case Leaves -> {
+                material = Blocks.leaves;
+                meta = 0;
+            }
+            case Grass -> {
+                material = Blocks.tallgrass;
+                meta = 1;
+            }
+            case Waves -> {
+                material = Blocks.waterlily;
+                meta = 0;
+            }
+            default -> {
+                BetterFoliageMod.log.warn(
+                    "Trying to apply Shader Wind (Angelica) on an invalid type: {}, using default Stone material.",
+                    type);
+                material = Blocks.stone;
+                meta = 0;
+            }
         }
 
         Iris.setShaderMaterialOverride(material, meta);

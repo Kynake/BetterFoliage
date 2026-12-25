@@ -175,7 +175,7 @@ public class GrassRenderer extends BlockRenderer {
         double zOffset) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Grass);
             renderer.drawCrossedSquares(sprite, xOffset, shortGrassHeight, zOffset, Configs.ShortGrass.size);
         } finally {
             ShaderProvider.resetShaderWind(applySuccess);

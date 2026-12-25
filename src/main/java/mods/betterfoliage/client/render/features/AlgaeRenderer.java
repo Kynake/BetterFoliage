@@ -106,7 +106,7 @@ public class AlgaeRenderer extends BlockRenderer {
     private static void renderAlgae(RenderBlocks renderer, IIcon sprite, double xOffset, int yOffset, double zOffset) {
         boolean applySuccess = false;
         try {
-            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Wind);
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Grass);
             renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, Configs.Algae.size);
         } finally {
             ShaderProvider.resetShaderWind(applySuccess);
