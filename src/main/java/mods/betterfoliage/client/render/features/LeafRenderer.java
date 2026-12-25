@@ -16,6 +16,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.Tags;
 import mods.betterfoliage.client.integration.BerryBushIntegration;
+import mods.betterfoliage.client.integration.shaders.ShaderProvider;
 import mods.betterfoliage.client.registries.LeafInfo;
 import mods.betterfoliage.client.registries.LeafRegistry;
 import mods.betterfoliage.client.render.BlockRenderer;
@@ -122,67 +123,74 @@ public class LeafRenderer extends BlockRenderer {
             return renderer.renderStandardBlock(block, x, y, z);
         }
 
-        boolean didBaseRender = false;
+        boolean applySuccess = false;
+        try {
+            applySuccess = ShaderProvider.applyShaderWind(ShaderProvider.WindType.Leaves);
+            boolean didBaseRender = false;
 
-        if (Configs.ExtraLeaves.renderBaseBlock) {
-            didBaseRender = RenderUtils.renderBaseBlock(x, y, z, block, renderer);
-            if (!didBaseRender) return false;
-        }
+            if (Configs.ExtraLeaves.renderBaseBlock) {
+                didBaseRender = RenderUtils.renderBaseBlock(x, y, z, block, renderer);
+                if (!didBaseRender) return false;
+            }
 
-        final IIcon keySprite = block.getIcon(world, x, y, z, DOWN.ordinal());
-        final LeafInfo leaf = leafRegistry.getLeafForSprite(keySprite);
+            final IIcon keySprite = block.getIcon(world, x, y, z, DOWN.ordinal());
+            final LeafInfo leaf = leafRegistry.getLeafForSprite(keySprite);
 
-        if (leaf == null) return didBaseRender;
+            if (leaf == null) return didBaseRender;
 
-        // Original renderer scaled the vertical axis so that the diagonal pixels look square instead of rectangular.
-        final float verticalScale = Configs.ExtraLeaves.size * MathUtils.ROOT2;
-        final float scaleMult = BerryBushIntegration.getScaleMultiplier(block);
+            // Original renderer scaled the vertical axis so that the diagonal pixels look square instead of
+            // rectangular.
+            final float verticalScale = Configs.ExtraLeaves.size * MathUtils.ROOT2;
+            final float scaleMult = BerryBushIntegration.getScaleMultiplier(block);
 
-        final int coordHash = MathUtils.hashCoords(x, y, z, SALT);
+            final int coordHash = MathUtils.hashCoords(x, y, z, SALT);
 
-        final float vOffset = Configs.ExtraLeaves.vOffset;
-        final float vDelta = MathUtils.hashToRange(coordHash, -vOffset, vOffset) + (1f - verticalScale) / 2f;
-        final double yOffset = y + (vDelta * scaleMult);
+            final float vOffset = Configs.ExtraLeaves.vOffset;
+            final float vDelta = MathUtils.hashToRange(coordHash, -vOffset, vOffset) + (1f - verticalScale) / 2f;
+            final double yOffset = y + (vDelta * scaleMult);
 
-        final float hOffset = Configs.ExtraLeaves.hOffset * scaleMult;
-        final double xOffset = (double) x + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -hOffset, hOffset);
-        final double zOffset = (double) z + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -hOffset, hOffset);
+            final float hOffset = Configs.ExtraLeaves.hOffset * scaleMult;
+            final double xOffset = (double) x + MathUtils.hashToRange(MathUtils.hash(coordHash + 1), -hOffset, hOffset);
+            final double zOffset = (double) z + MathUtils.hashToRange(MathUtils.hash(coordHash + 2), -hOffset, hOffset);
 
-        ICrossedSquaresRenderer leafRenderer = (ICrossedSquaresRenderer) renderer;
+            ICrossedSquaresRenderer leafRenderer = (ICrossedSquaresRenderer) renderer;
 
-        IIcon sprite = leaf.getSpriteForCoord(x, y, z, UP.ordinal());
-        final float horizontalScale = Configs.ExtraLeaves.size * HORIZONTAL_SCALE_FACTOR * scaleMult;
+            IIcon sprite = leaf.getSpriteForCoord(x, y, z, UP.ordinal());
+            final float horizontalScale = Configs.ExtraLeaves.size * HORIZONTAL_SCALE_FACTOR * scaleMult;
 
-        leafRenderer.betterfoliage$setVerticalScale(verticalScale * scaleMult);
-        leafRenderer.betterfoliage$setAORender(block, x, y, z, true);
-        renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
-
-        if (Configs.ExtraLeaves.dense) {
-            final double rotX = x + 0.5;
-            final double rotY = y + BerryBushIntegration.getVerticalCenter(block);
-            final double rotZ = z + 0.5;
-
-            sprite = leaf.getSpriteForCoord(x, y, z, SOUTH.ordinal());
-            leafRenderer.betterfoliage$setRotation(rotX, rotY, rotZ, SOUTH);
+            leafRenderer.betterfoliage$setVerticalScale(verticalScale * scaleMult);
+            leafRenderer.betterfoliage$setAORender(block, x, y, z, true);
             renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
 
-            sprite = leaf.getSpriteForCoord(x, y, z, EAST.ordinal());
-            leafRenderer.betterfoliage$setRotation(rotX, rotY, rotZ, EAST);
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
+            if (Configs.ExtraLeaves.dense) {
+                final double rotX = x + 0.5;
+                final double rotY = y + BerryBushIntegration.getVerticalCenter(block);
+                final double rotZ = z + 0.5;
 
-            leafRenderer.betterfoliage$resetRotation();
+                sprite = leaf.getSpriteForCoord(x, y, z, SOUTH.ordinal());
+                leafRenderer.betterfoliage$setRotation(rotX, rotY, rotZ, SOUTH);
+                renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
+
+                sprite = leaf.getSpriteForCoord(x, y, z, EAST.ordinal());
+                leafRenderer.betterfoliage$setRotation(rotX, rotY, rotZ, EAST);
+                renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
+
+                leafRenderer.betterfoliage$resetRotation();
+            }
+
+            if (Configs.ExtraLeaves.snowEnabled && BlockUtils.isSnow(world.getBlock(x, y + 1, z))) {
+                sprite = snowCovering.getSpriteForCoord(x, y, z, UP.ordinal());
+                leafRenderer.betterfoliage$setAORender(block, x, y, z, false);
+                renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
+            }
+
+            leafRenderer.betterfoliage$resetAORender();
+            leafRenderer.betterfoliage$resetVerticalScale();
+
+            return true;
+        } finally {
+            ShaderProvider.resetShaderWind(applySuccess);
         }
-
-        if (Configs.ExtraLeaves.snowEnabled && BlockUtils.isSnow(world.getBlock(x, y + 1, z))) {
-            sprite = snowCovering.getSpriteForCoord(x, y, z, UP.ordinal());
-            leafRenderer.betterfoliage$setAORender(block, x, y, z, false);
-            renderer.drawCrossedSquares(sprite, xOffset, yOffset, zOffset, horizontalScale);
-        }
-
-        leafRenderer.betterfoliage$resetAORender();
-        leafRenderer.betterfoliage$resetVerticalScale();
-
-        return true;
     }
 
     public static boolean isExposed(IBlockAccess world, int x, int y, int z) {
