@@ -139,9 +139,6 @@ public final class Configs {
         public static boolean mixTextures;
         public static boolean useGenerated;
 
-        // TODO: Add shader wind support
-        // public static boolean shaderWind = true;
-
         public static void init(final Configuration config) {
             final ConfigCategoryBuilder shortGrass = new ConfigCategoryBuilder("shortGrass", config);
             grassEnabled = shortGrass.addProp("grassEnabled", true);
@@ -415,9 +412,6 @@ public final class Configs {
         public static float threshold;
         public static boolean mixTextures;
 
-        // TODO: Add shader wind support
-        // public static boolean shaderWind = true;
-
         public static boolean[] biomes;
 
         public static void init(final Configuration config) {
@@ -459,9 +453,6 @@ public final class Configs {
         public static float size;
         public static float threshold;
         public static boolean mixTextures;
-
-        // TODO: Add shader wind support
-        // public static boolean shaderWind = true;
 
         public static boolean[] biomes;
 

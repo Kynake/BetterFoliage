@@ -233,6 +233,6 @@ betterfoliage.coral.mixCrust.tooltip=Permite que cada lado do bloco utilize uma 
 betterfoliage.modCompat=Compatibilidade entre Mods
 betterfoliage.modCompat.tooltip=Configurações relacionadas à compatibilidade com outros mods.
 betterfoliage.modCompat.shaderWind=Vento de Shader Adicional
-betterfoliage.modCompat.shaderWind.tooltip=Permite que Grama Curta e Juncos sejam afetados pelo efeito de vento providenciado por certos Shaders.\n§6Pode afetar as sombras aplicadas em e por Grama Curta caso o shader tenha um tratamento especial para blocos de grama alta.
+betterfoliage.modCompat.shaderWind.tooltip=Permite que Folhas Extras de mods, Grama Curta, Juncos, ALgas e Vitórias-Régias sejam afetadas pelo efeito de vento e ondas providenciado por certos Shaders.\n§6Pode afetar as sombras aplicadas em e por Grama Curta caso o shader tenha um tratamento especial para blocos de grama alta.
 betterfoliage.modCompat.bopUseRoundLeaves=Biomes O' Plenty: Usar folhas arredondadas
 betterfoliage.modCompat.bopUseRoundLeaves.tooltip=Permitir que o Biomes O' Plenty utilize texturas com cantos transparentes para seus próprios blocos de folha.\n§6 Alterar esse opção durante o jogo forçará um recarregamento dos pacotes de recurso.
