@@ -5,7 +5,6 @@ import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.HashMap;
 import java.util.Map;
 
 import javax.imageio.ImageIO;
@@ -27,6 +26,7 @@ import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.resource.ResourceUtils;
 import mods.betterfoliage.client.resource.generators.TextureGenerator;
 import mods.betterfoliage.config.Configs;
+import mods.betterfoliage.utils.ClassUtils;
 
 @SideOnly(Side.CLIENT)
 public final class LeafRegistry extends TextureGenerator {
@@ -43,7 +43,7 @@ public final class LeafRegistry extends TextureGenerator {
     private static SpriteTypeMap maskTypes;
     private static SpriteTypeMap particleTypes;
 
-    private final Map<IIcon, LeafInfo> leaves = new HashMap<>();
+    private final Map<IIcon, LeafInfo> leaves = ClassUtils.newMap();
 
     public static LeafRegistry getInstance() {
         if (instance == null) {
@@ -68,7 +68,7 @@ public final class LeafRegistry extends TextureGenerator {
     }
 
     public LeafInfo getLeafForSprite(IIcon sprite) {
-        return leaves.getOrDefault(sprite, null);
+        return leaves.get(sprite);
     }
 
     @Override
@@ -98,6 +98,7 @@ public final class LeafRegistry extends TextureGenerator {
         }
 
         registerSpecialCases(atlas);
+        ClassUtils.tryTrim(leaves);
     }
 
     public void registerLeaf(TextureMap atlas, IIcon baseLeafSprite) {

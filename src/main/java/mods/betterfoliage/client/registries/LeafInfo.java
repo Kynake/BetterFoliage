@@ -1,6 +1,5 @@
 package mods.betterfoliage.client.registries;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -12,10 +11,11 @@ import mods.betterfoliage.client.render.ISpriteProvider;
 import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.resource.ResourceUtils;
 import mods.betterfoliage.client.resource.SpriteSetRandom;
+import mods.betterfoliage.utils.ClassUtils;
 
 public class LeafInfo implements ISpriteProvider {
 
-    private static final Map<String, SpriteSetRandom> registeredParticleTypes = new HashMap<>();
+    private static final Map<String, SpriteSetRandom> registeredParticleTypes = ClassUtils.newMap();
 
     public final String maskType;
     public final String particleType;
@@ -55,6 +55,8 @@ public class LeafInfo implements ISpriteProvider {
 
             registeredParticleTypes.put(particleType, particleSprites);
         }
+
+        ClassUtils.tryTrim(registeredParticleTypes);
     }
 
     @Override

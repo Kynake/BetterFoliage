@@ -1,6 +1,5 @@
 package mods.betterfoliage.client.registries;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.block.Block;
@@ -12,12 +11,13 @@ import mods.betterfoliage.client.integration.GT6Integration;
 import mods.betterfoliage.client.render.RenderUtils;
 import mods.betterfoliage.client.resource.StitchListener;
 import mods.betterfoliage.config.Configs;
+import mods.betterfoliage.utils.ClassUtils;
 
 public class GrassRegistry extends StitchListener {
 
     private static GrassRegistry instance;
 
-    private final Map<IIcon, GrassInfo> grasses = new HashMap<>();
+    private final Map<IIcon, GrassInfo> grasses = ClassUtils.newMap();
 
     public static GrassRegistry getInstance() {
         if (instance == null) {
@@ -64,6 +64,7 @@ public class GrassRegistry extends StitchListener {
         }
 
         registerSpecialCases(atlas);
+        ClassUtils.tryTrim(grasses);
     }
 
     public void registerGrass(IIcon sprite) {

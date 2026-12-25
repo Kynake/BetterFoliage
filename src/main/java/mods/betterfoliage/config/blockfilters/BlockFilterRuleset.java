@@ -4,7 +4,6 @@ import java.util.List;
 
 import net.minecraft.block.Block;
 
-import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.utils.ClassUtils;
 
 public abstract class BlockFilterRuleset extends BlockFilter {
@@ -12,18 +11,8 @@ public abstract class BlockFilterRuleset extends BlockFilter {
     protected final FilterRule[] rules;
     protected final boolean requiresResourceReload;
 
-    private static final boolean isFastUtilsLoaded;
-
-    static {
-        isFastUtilsLoaded = ClassUtils.isClassLoaded("it.unimi.dsi.fastutil.ints.Int2BooleanOpenHashMap");
-
-        if (isFastUtilsLoaded) {
-            BetterFoliageMod.log.info("FastUtils found. Using optimized BlockFilterRuleset objects...");
-        }
-    }
-
     protected static BlockFilterRuleset getBestBlockFilter(List<FilterRule> rules, BlockFilterRuleset previous) {
-        if (isFastUtilsLoaded) {
+        if (ClassUtils.isFastUtilsLoaded) {
             return new BlockFilterRulesetFastUtils(rules, previous);
         }
 

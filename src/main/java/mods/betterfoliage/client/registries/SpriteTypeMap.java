@@ -1,7 +1,6 @@
 package mods.betterfoliage.client.registries;
 
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.util.IIcon;
@@ -12,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import com.github.bsideup.jabel.Desugar;
 
 import mods.betterfoliage.client.resource.ResourceUtils;
+import mods.betterfoliage.utils.ClassUtils;
 
 public class SpriteTypeMap {
 
@@ -28,7 +28,7 @@ public class SpriteTypeMap {
             return;
         }
 
-        spriteMap = new HashMap<>(props.size());
+        spriteMap = ClassUtils.newMap(props.size());
 
         for (Map.Entry<String, String> entry : props.entrySet()) {
             String[] location = StringUtils.split(entry.getKey(), ':');
@@ -45,6 +45,8 @@ public class SpriteTypeMap {
 
             spriteMap.put(new TypeMapping(domain, path), entry.getValue());
         }
+
+        ClassUtils.tryTrim(spriteMap);
     }
 
     public String getSpriteType(IIcon sprite, String defaultType) {
