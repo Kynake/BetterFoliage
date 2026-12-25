@@ -7,7 +7,7 @@
 A modern fork of [BetterFoliage](https://www.curseforge.com/minecraft/mc-mods/better-foliage) by octarine_noise for Minecraft 1.7.10.
 This mod alters the appearance of leaves, logs, grass and other natural features.
 
-Requires [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases).
+Requires [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases), if [GTNH External Libs](https://github.com/GTNewHorizons/GTNHExtLib/releases) is present, will also make use of it for better performance.
 
 ---
 
@@ -25,7 +25,7 @@ This should be the last time a config change is ever required, as the mod now ke
 This mod aims to enhance the visuals of your world by adding more detail to nature related blocks.
 
 Better Foliage - Legacy Edition is a 100% client-side mod, and does not need to be installed on the server.
-It also aims to be compatible with other graphics mods, such as [Angelica](https://modrinth.com/mod/angelica), [SwanSong](https://modrinth.com/mod/swansong) and [Optifine](https://optifine.net/home).
+It also aims to be compatible with other graphics mods, such as [Angelica](https://modrinth.com/mod/angelica) and [SwanSong](https://modrinth.com/mod/swansong).
 
 ## Features
 
@@ -45,11 +45,13 @@ Currently, the mod adds the following:
 - **Round Logs:** Swaps log block models for a rounded shape
 - **Short Grass and Mycelium:** Add small tufts of grass or mycelium on top of appropriate blocks
 
-Check out the [wiki](https://github.com/Kynake/BetterFoliage/wiki/Features) for more details about, and screenshots of, each feature.
+Check out the [wiki](https://github.com/Kynake/BetterFoliage/wiki) for more details about, and screenshots of, each feature.
 
 #### Why this instead of the original?
-Besides offering more customization options this version also improves upon the original BetterFoliage 1.7.10 version by fixing bugs and adding support to more mods by default.
-The full list is too big to fit in a short sentence, not to mention still improving, but a few of the more notable cases are:
+Better Foliage - Legacy Edition offers improved performance, more bugfixes and greater mod support over the 1.7.10 version of the original BetterFoliage. It also has more in-depth customization options for determining exactly which blocks fit into each of the mod's features, implemented in a manner where I can add support for more mods by default without messing with your own personal player preferences.<br>
+*(If you do find a bug or a mod that is not supported, feel free to file an [issue](https://github.com/Kynake/BetterFoliage/issues/new/choose) so I can fix it)*
+
+Some mods already supported by Better Foliage - Legacy Edition:
 - Angelica
 - Swansong
 - Tinker's Construct
@@ -57,6 +59,7 @@ The full list is too big to fit in a short sentence, not to mention still improv
 - GregTech 6
 - Biomes O' Plenty
 - Witchery
+- ManaMetal Mod
 - The Twilight Forest
 - The Lord of the Rings Mod
 - Et Futurum Requiem
