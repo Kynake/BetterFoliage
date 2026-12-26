@@ -5,8 +5,6 @@ import java.awt.Color;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import org.lwjgl.opengl.GL11;
-
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.client.WindTracker;
 import mods.betterfoliage.client.registries.LeafInfo;
@@ -122,19 +120,8 @@ public class LeafParticleRenderer extends ParticleRenderer {
             * Configs.FallingLeaves.speed;
     }
 
-    @Override
-    protected void render() {
-        // TODO retest properly (vanilla, angelica, swansong)
-        if (Configs.FallingLeaves.opacityHack) {
-            GL11.glDepthMask(true);
-        }
-
-        calculateQuadCenter(posX, posY, posZ, prevPosX, prevPosY, prevPosZ);
-        renderBillboardQuad();
-    }
-
     private void changeRandomRotation() {
-        if (rand.nextFloat() > KEEP_ROTATION_DIR_CHANCE) {
+        if (rand.nextFloat() >= KEEP_ROTATION_DIR_CHANCE) {
             rotationPerTick = -rotationPerTick;
         }
     }

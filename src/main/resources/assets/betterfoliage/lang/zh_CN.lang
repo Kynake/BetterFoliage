@@ -81,8 +81,6 @@ betterfoliage.fallingLeaves.chance=粒子几率
 betterfoliage.fallingLeaves.chance.tooltip=每个随机渲染tick击中叶子方块产生粒子的几率
 betterfoliage.fallingLeaves.perturb=飘动
 betterfoliage.fallingLeaves.perturb.tooltip=扰动效果的大小，向与其旋转同步的粒子添加螺旋状运动
-betterfoliage.fallingLeaves.opacityHack=不透明粒子
-betterfoliage.fallingLeaves.opacityHack.tooltip=停止透明方块在粒子位于其前方时仍遮挡粒子，警告：可能导致图形故障
 
 # Rising Souls
 betterfoliage.risingSouls=上升的灵魂

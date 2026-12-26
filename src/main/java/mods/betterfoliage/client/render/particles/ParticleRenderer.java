@@ -7,6 +7,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import org.lwjgl.opengl.GL11;
+
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.utils.MathUtils;
 
@@ -35,6 +37,7 @@ public abstract class ParticleRenderer extends EntityFX {
         super(world, x, y, z);
         if (sprite != null) {
             particleIcon = sprite;
+            quadMirrorHorizontally = false;
             Minecraft.getMinecraft().effectRenderer.addEffect(this);
         } else {
             BetterFoliageMod.log.error(
@@ -62,10 +65,7 @@ public abstract class ParticleRenderer extends EntityFX {
     protected void render() {
         // Default implementation.
         // Assumes superclass vars + tessellator and partialTickTime are already set.
-
-        quadMirrorHorizontally = false;
         calculateQuadCenter(posX, posY, posZ, prevPosX, prevPosY, prevPosZ);
-
         renderBillboardQuad();
     }
 
@@ -115,6 +115,8 @@ public abstract class ParticleRenderer extends EntityFX {
         final float rotBX = (-rotSin * firstRotX + rotCos * secondRotX) * particleScale;
         final float rotBY = (-rotSin * quadRotZ + rotCos * -quadRotZ) * particleScale;
         final float rotBZ = (-rotSin * firstRotZ + rotCos * secondRotZ) * particleScale;
+
+        GL11.glDepthMask(true);
 
         tessellator.setColorRGBA_F(particleRed, particleGreen, particleBlue, particleAlpha);
         tessellator.addVertexWithUV(quadCenterX - rotAX, quadCenterY - rotAY, quadCenterZ - rotAZ, maxU, maxV);

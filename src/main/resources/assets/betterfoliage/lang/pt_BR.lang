@@ -142,8 +142,6 @@ betterfoliage.fallingLeaves.fadeoutTime=Tempo de Desaparecimento
 betterfoliage.fallingLeaves.fadeoutTime.tooltip=Tempo em segundos para a partícula ficar completamente transparente.
 betterfoliage.fallingLeaves.fadeoutOnGroundHit=Desaparecer ao chegar ao solo
 betterfoliage.fallingLeaves.fadeoutOnGroundHit.tooltip=Transparecer a folha assim que esta atingir o solo?
-betterfoliage.fallingLeaves.opacityHack=Partículas Opacas
-betterfoliage.fallingLeaves.opacityHack.tooltip=Impede que blocos transparentes ocultem partículas, mesmo quando estas estão à frente.\n§cAVISO: pode causar falhas visuais.
 
 # Rising Souls
 betterfoliage.risingSouls=Almas Ascendentes

@@ -73,8 +73,6 @@ betterfoliage.fallingLeaves.chance=파티클 확률
 betterfoliage.fallingLeaves.chance.tooltip=잎 파티클 랜덤 확률 설정
 betterfoliage.fallingLeaves.perturb=움직임
 betterfoliage.fallingLeaves.perturb.tooltip=움직임 효과의 크기. 코르크 같은 움직임을 추가합니다.
-betterfoliage.fallingLeaves.opacityHack=불투명 파티클
-betterfoliage.fallingLeaves.opacityHack.tooltip=파티클이 앞에 있어도 파티클을 가리는 투명블럭을 없앱니다. 경고: 오류주의
 
 # Rising Souls
 betterfoliage.risingSouls=소울 상승

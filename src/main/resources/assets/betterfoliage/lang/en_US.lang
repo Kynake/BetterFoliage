@@ -140,8 +140,6 @@ betterfoliage.fallingLeaves.fadeoutTime=Particle Fadeout Time
 betterfoliage.fallingLeaves.fadeoutTime.tooltip=How long the leaf fadeout should last, in seconds.
 betterfoliage.fallingLeaves.fadeoutOnGroundHit=Fadeout on ground hit
 betterfoliage.fallingLeaves.fadeoutOnGroundHit.tooltip=Should the leaf immediately start to fade out when hitting the ground?
-betterfoliage.fallingLeaves.opacityHack=Opaque particles
-betterfoliage.fallingLeaves.opacityHack.tooltip=Stop transparent blocks obscuring particles even when particle is in front.\n§cWARNING: May cause visual glitches.
 
 # Rising Souls
 betterfoliage.risingSouls=Rising Souls

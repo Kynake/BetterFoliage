@@ -74,8 +74,6 @@ betterfoliage.fallingLeaves.chance=Шанс частиц
 betterfoliage.fallingLeaves.chance.tooltip=Вероятность каждого случайного рендеринга в такт (1/20 секунды) опадения частицы блока листвы.
 betterfoliage.fallingLeaves.perturb=Возмущение
 betterfoliage.fallingLeaves.perturb.tooltip=Величина эффекта возмущений. Добавляет штопорообразное движение к частице синхронизированной с его вращением.
-betterfoliage.fallingLeaves.opacityHack=Непрозрачные частицы
-betterfoliage.fallingLeaves.opacityHack.tooltip=Запретить прозрачным блокам затемнять частицы даже тогда, когда частицы впереди. ВНИМАНИЕ: может спровоцировать баги.
 
 # Rising Souls
 betterfoliage.risingSouls=Адские духи

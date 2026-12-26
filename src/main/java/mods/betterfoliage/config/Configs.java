@@ -245,7 +245,6 @@ public final class Configs {
         public static int minLifetimeTicks;
         public static int maxFadeoutTicks;
         public static boolean fadeoutOnGroundHit;
-        public static boolean opacityHack;
 
         public static void init(final Configuration config) {
             final ConfigCategoryBuilder fallingLeaves = new ConfigCategoryBuilder("fallingLeaves", config);
@@ -274,7 +273,6 @@ public final class Configs {
             maxFadeoutTicks = (int) Math.round(maxFadeout * 20);
 
             fadeoutOnGroundHit = fallingLeaves.addProp("fadeoutOnGroundHit", false);
-            opacityHack = fallingLeaves.addProp("opacityHack", true);
 
             fallingLeaves.finalizeCategory();
         }
