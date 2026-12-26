@@ -7,7 +7,7 @@
 A modern fork of [BetterFoliage](https://www.curseforge.com/minecraft/mc-mods/better-foliage) by octarine_noise for Minecraft 1.7.10 with improved performance and mod support.
 This mod alters the appearance of leaves, logs, grass and other natural features.
 
-Requires [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases), if [GTNH External Libs](https://github.com/GTNewHorizons/GTNHExtLib/releases) is present, will also make use of it for better performance.
+Requires [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases). If [GTNH External Libs](https://github.com/GTNewHorizons/GTNHExtLib/releases) is present, will also make use of it for better performance.
 
 ---
 
