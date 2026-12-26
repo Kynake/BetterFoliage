@@ -8,9 +8,9 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -87,8 +87,8 @@ public class ResourceUtils {
         return false;
     }
 
-    public static HashSet<ResourceLocation> findResourcesWithPattern(String domain, String prefix, String suffix) {
-        HashSet<ResourceLocation> res = new HashSet<>();
+    public static Set<ResourceLocation> findResourcesWithPattern(String domain, String prefix, String suffix) {
+        Set<ResourceLocation> res = ClassUtils.newSet();
 
         List<IResourcePack> packs = getResourcePacksWithDomain(domain);
         for (IResourcePack pack : packs) {
@@ -123,6 +123,7 @@ public class ResourceUtils {
                     .getCanonicalName());
         }
 
+        ClassUtils.tryTrim(res);
         return res;
     }
 
@@ -228,7 +229,7 @@ public class ResourceUtils {
         List<InputStream> files = findAllResourcesAtLocation(location);
         if (files.isEmpty()) return Collections.emptyList();
 
-        HashSet<String> found = new HashSet<>();
+        Set<String> found = ClassUtils.newSet();
         List<String> lines = new ArrayList<>();
 
         List<String> blockingFileFilters = new ArrayList<>();
@@ -345,7 +346,7 @@ public class ResourceUtils {
     }
 
     private static void addFromFolderIfPossible(File dir, String domain, String prefix, String suffix,
-        HashSet<ResourceLocation> output, String basePath) {
+        Set<ResourceLocation> output, String basePath) {
         File[] files = dir.listFiles();
         if (files != null) {
             for (File file : files) {
@@ -361,7 +362,7 @@ public class ResourceUtils {
     }
 
     private static void addFromZipIfPossible(ZipFile zipFile, String domain, String prefix, String suffix,
-        HashSet<ResourceLocation> output) {
+        Set<ResourceLocation> output) {
         Enumeration<? extends ZipEntry> entries = zipFile.entries();
         while (entries.hasMoreElements()) {
             ZipEntry entry = entries.nextElement();
@@ -373,7 +374,7 @@ public class ResourceUtils {
     }
 
     private static void addMatchingFiles(String filePath, String domain, String prefix, String suffix,
-        HashSet<ResourceLocation> output) {
+        Set<ResourceLocation> output) {
         String rootPrefix = "assets/" + domain + "/";
         if (!(filePath.startsWith(rootPrefix + prefix) && filePath.endsWith(suffix))) {
             return;
