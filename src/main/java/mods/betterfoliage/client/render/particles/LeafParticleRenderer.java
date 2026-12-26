@@ -91,7 +91,9 @@ public class LeafParticleRenderer extends ParticleRenderer {
         final int fadeoutAge = particleMaxAge - Math.min(Configs.FallingLeaves.maxFadeoutTicks, particleMaxAge);
 
         if (particleAge > fadeoutAge) {
-            particleAlpha = MathUtils.inverseLerp(particleMaxAge, fadeoutAge, particleAge);
+            float fade = 1f - MathUtils.inverseLerp(particleMaxAge, fadeoutAge, particleAge);
+            // Cubic Ease-in for the fadeout alpha (runs in reverse)
+            particleAlpha = 1f - (fade * fade * fade);
         }
 
         motionY = -Configs.FallingLeaves.speed;
