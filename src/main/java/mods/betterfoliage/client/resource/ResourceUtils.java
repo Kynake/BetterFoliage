@@ -8,7 +8,6 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +30,7 @@ import com.google.common.collect.Lists;
 
 import mods.betterfoliage.BetterFoliageMod;
 import mods.betterfoliage.client.resource.generators.TextureGenerator;
+import mods.betterfoliage.utils.ClassUtils;
 
 public class ResourceUtils {
 
@@ -271,10 +271,9 @@ public class ResourceUtils {
         }
 
         List<InputStream> files = findAllResourcesAtLocation(location);
-
         if (files.isEmpty()) return Collections.emptyMap();
 
-        HashMap<String, String> properties = new HashMap<>();
+        Map<String, String> properties = ClassUtils.newMap();
 
         for (InputStream is : files) {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
@@ -288,6 +287,7 @@ public class ResourceUtils {
             }
         }
 
+        ClassUtils.tryTrim(properties);
         return properties;
     }
 
