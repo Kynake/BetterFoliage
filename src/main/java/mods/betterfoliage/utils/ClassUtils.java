@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -41,7 +42,7 @@ public final class ClassUtils {
     }
 
     public static void tryTrim(Map<?, ?> map) {
-        if (isFastUtilsLoaded && map instanceof Object2ObjectOpenHashMap<?, ?> fastUtilsMap) {
+        if (isFastUtilsLoaded && map instanceof Object2ObjectOpenHashMap<?, ?>fastUtilsMap) {
             fastUtilsMap.trim();
         }
     }
@@ -59,7 +60,7 @@ public final class ClassUtils {
     }
 
     public static void tryTrim(Set<?> set) {
-        if (isFastUtilsLoaded && set instanceof ObjectOpenHashSet<?> fastUtilsSet) {
+        if (isFastUtilsLoaded && set instanceof ObjectOpenHashSet<?>fastUtilsSet) {
             fastUtilsSet.trim();
         }
     }

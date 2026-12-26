@@ -4,8 +4,6 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 import javax.imageio.IIOException;
@@ -27,7 +25,7 @@ public class ReedsGenerator extends TextureGenerator implements ISpriteProvider 
     private final String baseDomain;
 
     private final Set<ResourceLocation> backingResources;
-    private List<IIcon> sprites;
+    private IIcon[] sprites;
 
     public ReedsGenerator(String domain, String prefix, String suffix) {
         super("Generated Reeds", "Reed textures. Fitted into squares.", "gen_reeds");
@@ -40,11 +38,13 @@ public class ReedsGenerator extends TextureGenerator implements ISpriteProvider 
     protected void onSpriteStitch(TextureMap atlas) {
         if (atlas.getTextureType() != 0) return;
 
-        sprites = new ArrayList<>(backingResources.size());
+        sprites = new IIcon[backingResources.size()];
 
+        int i = 0;
         for (ResourceLocation res : backingResources) {
             final String textureName = ResourceUtils.convertToSpriteName(res, domain);
-            sprites.add(atlas.registerIcon(textureName));
+            sprites[i] = atlas.registerIcon(textureName);
+            i++;
         }
     }
 
@@ -99,11 +99,11 @@ public class ReedsGenerator extends TextureGenerator implements ISpriteProvider 
 
     @Override
     public IIcon getSpriteForCoord(int x, int y, int z, int side) {
-        if (sprites == null || sprites.isEmpty()) {
+        if (sprites == null || sprites.length == 0) {
             return null;
         }
 
-        int index = Math.abs(MathUtils.hashCoords(x, y, z, side) % sprites.size());
-        return sprites.get(index);
+        int index = Math.abs(MathUtils.hashCoords(x, y, z, side) % sprites.length);
+        return sprites[index];
     }
 }
