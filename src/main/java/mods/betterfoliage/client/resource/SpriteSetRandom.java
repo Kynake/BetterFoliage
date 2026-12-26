@@ -17,11 +17,11 @@ public class SpriteSetRandom extends SpriteSet {
     }
 
     public final IIcon getRandomSprite() {
-        if (sprites == null || sprites.isEmpty()) {
+        if (sprites == null || sprites.length == 0) {
             return null;
         }
 
-        return sprites.get(rng.nextInt(sprites.size()));
+        return sprites[rng.nextInt(sprites.length)];
     }
 
     @Override

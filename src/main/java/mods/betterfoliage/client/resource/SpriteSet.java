@@ -1,7 +1,5 @@
 package mods.betterfoliage.client.resource;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -17,7 +15,7 @@ public class SpriteSet extends StitchListener implements ISpriteProvider {
     protected final String prefix;
     protected final String suffix;
 
-    protected List<IIcon> sprites;
+    protected IIcon[] sprites;
 
     public SpriteSet(String domain, String prefix, String suffix) {
         this(domain, prefix, suffix, true);
@@ -41,21 +39,23 @@ public class SpriteSet extends StitchListener implements ISpriteProvider {
         }
 
         Set<ResourceLocation> resources = ResourceUtils.findResourcesWithPattern(domain, prefix, suffix);
-        sprites = new ArrayList<>(resources.size());
+        sprites = new IIcon[resources.size()];
 
+        int i = 0;
         for (ResourceLocation res : resources) {
             String textureName = ResourceUtils.convertToSpriteName(res);
-            sprites.add(atlas.registerIcon(textureName));
+            sprites[i] = atlas.registerIcon(textureName);
+            i++;
         }
     }
 
     @Override
     public IIcon getSpriteForCoord(int x, int y, int z, int side) {
-        if (sprites == null || sprites.isEmpty()) {
+        if (sprites == null || sprites.length == 0) {
             return null;
         }
 
-        int index = Math.abs(MathUtils.hashCoords(x, y, z, side) % sprites.size());
-        return sprites.get(index);
+        int index = Math.abs(MathUtils.hashCoords(x, y, z, side) % sprites.length);
+        return sprites[index];
     }
 }
