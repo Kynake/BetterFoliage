@@ -1,6 +1,7 @@
 package mods.betterfoliage.client.integration.shaders;
 
 import net.coderbot.iris.Iris;
+import net.coderbot.iris.config.IrisConfig;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
@@ -18,8 +19,9 @@ public class AngelicaShaderIntegration extends ShaderProvider {
 
     @Override
     protected boolean shaderEnabled() {
-        return Iris.getIrisConfig()
-            .areShadersEnabled();
+        IrisConfig conf = Iris.getIrisConfig();
+        return conf.areShadersEnabled() && conf.getShaderPackName()
+            .isPresent();
     }
 
     @Override
