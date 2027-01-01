@@ -15,7 +15,8 @@ public class SimplexNoiseGenerator {
     }
 
     public boolean isBelowThreshold(int x, int y, float threshold) {
-        // Converts threshold from [0, 1] range to [1, 1]
+        if (threshold >= 1f) return true;
+        // Converts threshold from [0, 1] range to [-1, 1]
         return noise.func_151605_a(x, y) < 2f * threshold - 1f;
     }
 }
