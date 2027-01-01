@@ -136,6 +136,8 @@ public final class Configs {
         public static float heightMin;
         public static float heightMax;
         public static float size;
+        public static float grassThreshold;
+        public static float myceliumThreshold;
         public static boolean mixTextures;
         public static boolean useGenerated;
 
@@ -157,6 +159,8 @@ public final class Configs {
             size = (float) shortGrass.addProp("size", 1.0, 0.5, 1.5);
             shortGrass.setRecentDescription("betterfoliage.size");
 
+            grassThreshold = (float) shortGrass.addProp("grassThreshold", 1.0, 0.0, 1.0);
+            myceliumThreshold = (float) shortGrass.addProp("myceliumThreshold", 1.0, 0.0, 1.0);
             mixTextures = shortGrass.addProp("mixTextures", true);
             useGenerated = shortGrass.addProp("useGenerated", false);
 

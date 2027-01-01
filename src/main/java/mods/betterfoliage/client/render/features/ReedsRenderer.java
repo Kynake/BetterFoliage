@@ -24,10 +24,9 @@ import mods.betterfoliage.utils.SimplexNoiseGenerator;
 public class ReedsRenderer extends BlockRenderer {
 
     private static final int SALT = 1754;
+    private static final SimplexNoiseGenerator noise = new SimplexNoiseGenerator(SALT);
 
     private static ReedsRenderer instance;
-
-    private final SimplexNoiseGenerator noise = new SimplexNoiseGenerator(SALT);
 
     private final ISpriteProvider reeds = new ReedsGenerator(
         Tags.MOD_LEGACY_DOMAIN,

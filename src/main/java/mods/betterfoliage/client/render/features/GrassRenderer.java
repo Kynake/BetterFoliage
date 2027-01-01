@@ -23,10 +23,13 @@ import mods.betterfoliage.mixins.interfaces.minecraft.ICrossedSquaresRenderer;
 import mods.betterfoliage.mixins.interfaces.minecraft.IGrassBlockRenderer;
 import mods.betterfoliage.utils.BlockUtils;
 import mods.betterfoliage.utils.MathUtils;
+import mods.betterfoliage.utils.SimplexNoiseGenerator;
 
 public class GrassRenderer extends BlockRenderer {
 
     public static final float SNOW_HEIGHT_OFFSET = 0.0625f;
+    private static final int SALT = 3248923;
+    private static final SimplexNoiseGenerator noise = new SimplexNoiseGenerator(SALT);
 
     private static GrassRenderer instance;
 
@@ -112,6 +115,7 @@ public class GrassRenderer extends BlockRenderer {
         // Render short grass
         if (!Configs.ShortGrass.grassEnabled) return renderResult;
         if (hasSnowAbove && !Configs.ShortGrass.snowEnabled) return renderResult;
+        if (!noise.isBelowThreshold(x, z, Configs.ShortGrass.grassThreshold)) return renderResult;
         if (blockAbove.isOpaqueCube() || Configs.Blocks.obstructShortGrass.matches(blockAbove, world, x, y + 1, z)) {
             return renderResult;
         }

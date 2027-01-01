@@ -18,8 +18,12 @@ import mods.betterfoliage.mixins.interfaces.minecraft.ICrossedSquaresRenderer;
 import mods.betterfoliage.mixins.interfaces.minecraft.IRendererByType;
 import mods.betterfoliage.utils.BlockUtils;
 import mods.betterfoliage.utils.MathUtils;
+import mods.betterfoliage.utils.SimplexNoiseGenerator;
 
 public class MyceliumRenderer extends BlockRenderer {
+
+    private static final int SALT = 9648351;
+    private static final SimplexNoiseGenerator noise = new SimplexNoiseGenerator(SALT);
 
     private static MyceliumRenderer instance;
 
@@ -39,7 +43,8 @@ public class MyceliumRenderer extends BlockRenderer {
 
     @Override
     public boolean isEligible(IBlockAccess world, int x, int y, int z) {
-        return Configs.ShortGrass.myceliumEnabled && world.getBlock(x, y, z) == Blocks.mycelium;
+        return Configs.ShortGrass.myceliumEnabled && world.getBlock(x, y, z) == Blocks.mycelium
+            && noise.isBelowThreshold(x, z, Configs.ShortGrass.grassThreshold);
     }
 
     @Override
